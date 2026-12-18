@@ -1,0 +1,1143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230B6E5B%27/%3E%3Cpath d=%27M5 22l7-8 5 4 10-11%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3C/svg%3E"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>MarketWatch</title>
+<style>
+/* Layout: sticky tab bar over one column of modules. All dated numbers come from data.json, which the daily run rewrites. */
+:root{
+  --bg:#F3F4F2; --surface:#FFFFFF; --ink:#12181F; --ink2:#47525E; --muted:#6C7782; --line:#DDE1E4;
+  --accent:#0B6E5B; --accent-soft:#DCEFEA; --up:#0E7A4F; --down:#B3261E; --hl:#FFF3C4; --hl-line:#E3B800;
+  --s1:#1F5FBF; --s2:#C2570C; --s3:#0E8F6B; --s4:#7A4FC4;
+  --paper:#FFFFFF; --paper-ink:#14171A; --paper-line:#CBD0D5; --mark:#FFF1A8; --mark-line:#D9A800;
+  --font-display:'Space Grotesk',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif; --font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111413; --surface:#1A1A19; --ink:#ECEFEE; --ink2:#B4BDC3; --muted:#8C979F; --line:#2D3331;
+  --accent:#4CC4A8; --accent-soft:#16332D; --up:#4CC48A; --down:#F2877F; --hl:#3A3210; --hl-line:#C9A200;
+  --s1:#4F86DB; --s2:#CE7029; --s3:#26AB7F; --s4:#9873DB; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111413; --surface:#1A1A19; --ink:#ECEFEE; --ink2:#B4BDC3; --muted:#8C979F; --line:#2D3331;
+  --accent:#4CC4A8; --accent-soft:#16332D; --up:#4CC48A; --down:#F2877F; --hl:#3A3210; --hl-line:#C9A200;
+  --s1:#4F86DB; --s2:#CE7029; --s3:#26AB7F; --s4:#9873DB; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:22px 0 6px;border-bottom:2px solid var(--ink)}
+header h1{font-family:var(--font-display);font-size:28px;letter-spacing:-.02em;margin:0}
+header .meta{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+#tabs a{text-align:center;padding:11px 4px;font-size:15px;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);text-decoration:none}
+@media (min-width:700px){#tabs{grid-template-columns:repeat(6,1fr)}}
+#tabs a[aria-current="page"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+section{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
+h2{font-family:var(--font-display);font-size:20px;letter-spacing:-.01em;margin:0 0 4px}
+h3{font-family:var(--font-display);font-size:15px;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0}
+.tile .n{font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.tile .v{font-family:var(--font-mono);font-size:22px;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .d{font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}
+.tile .w{font-size:12px;color:var(--muted);margin-top:4px}
+.env{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:14px;font-size:14px}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.calm{color:var(--up)}.pill.stressed{color:var(--down)}
+.pill.choppy{color:var(--ink);background:var(--hl);border-color:var(--hl-line)}
+.story{display:grid;gap:8px;margin-top:14px}
+.story p{margin:0}
+.src{font-size:12px;color:var(--muted);margin-top:10px}
+.src a,.link{color:var(--accent)}
+.chartbox{position:relative}
+svg text{font-family:var(--font-mono)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.legend button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 10px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.legend button[aria-pressed="false"]{opacity:.45}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-family:var(--font-mono);font-size:12px;padding:8px 10px;border-radius:6px;min-width:150px;display:none;z-index:3}
+.tip b{display:block;margin-bottom:3px}
+.tip div{display:flex;justify-content:space-between;gap:12px}
+.scroll{overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.chip .star{color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--hl);border-color:var(--hl-line)}
+.chip[aria-pressed="true"] .star{color:var(--hl-line)}
+.news{display:grid;gap:8px}
+.item{border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.item.fav{background:var(--hl);border-color:var(--hl-line)}
+.item .t{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:11px;font-family:var(--font-mono);color:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.badge{font-size:11px;font-weight:600;color:var(--ink);background:var(--hl-line);border-radius:4px;padding:1px 6px;margin-right:6px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.lesson{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.lesson .step{font-family:var(--font-mono);font-size:12px;color:var(--accent)}
+.lesson p{margin:0}
+.recap{background:var(--accent-soft);border-radius:6px;padding:8px 10px;font-size:14px}
+.quiz button.opt{display:block;width:100%;text-align:left;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.quiz button.opt.right{border-color:var(--up);background:var(--accent-soft)}
+.quiz button.opt.wrong{border-color:var(--down)}
+.quiz .fb{font-size:13px;margin-top:6px;color:var(--ink2)}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start}
+label{font-size:13px;color:var(--ink2);display:block;margin-bottom:4px}
+input[type=range]{width:100%}
+select,input[type=text]{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+.result{border:1px solid var(--line);border-radius:6px;padding:14px}
+.result .big{font-family:var(--font-mono);font-size:28px;font-variant-numeric:tabular-nums}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl .d{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.tl .m{font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums}
+dl{margin:10px 0 0;display:grid;gap:8px}
+dt{font-weight:600}
+dd{margin:0;color:var(--ink2);font-size:14px}
+.say{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:8px 0;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+#ptbl,#tbl,#ltbl{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums}
+#ptbl th,#tbl th,#ltbl th{text-align:right;color:var(--muted);font-weight:500;padding:6px 6px;border-bottom:1px solid var(--line)}
+#ptbl td,#tbl td,#ltbl td{text-align:right;padding:7px 6px;border-top:1px solid var(--line)}
+#ptbl th:first-child,#ptbl td:first-child,#tbl th:first-child,#tbl td:first-child,#ltbl th:first-child,#ltbl td:first-child{text-align:left}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin:12px 0 6px}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:18px;height:0;border-top:2px solid}
+button.act{font:inherit;font-size:14px;font-weight:500;padding:7px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer}
+button.act.alt{background:var(--surface);color:var(--accent)}
+button.act:disabled{opacity:.45;cursor:default}
+
+.co{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.co h3{font-size:18px;margin:0}
+.co .tk{font-family:var(--font-mono);font-size:13px;background:var(--accent-soft);color:var(--ink);border-radius:4px;padding:1px 7px}
+.meta2{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin:4px 0 10px}
+.notice{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:12px 0}
+.how div{border:1px solid var(--line);border-radius:6px;padding:9px 11px;font-size:13px;color:var(--ink2)}
+.how b{display:block;color:var(--ink);font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.seg button{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.seg .tog{margin-left:auto;font-weight:500}
+.fs{width:100%;min-width:460px;border-collapse:collapse;font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.fs th{text-align:right;color:var(--muted);font-weight:500;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.fs td{text-align:right;padding:7px 6px;border-top:1px solid var(--line);white-space:nowrap}
+.fs th:first-child,.fs td:first-child{text-align:left;white-space:normal;font-family:var(--font-body);min-width:170px}
+.fs tr.sub td{font-weight:600;border-top:1px solid var(--ink2)}
+.fs tr.total td{background:var(--accent-soft)}
+.fs tr.open>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.rowbtn{background:none;border:0;font:inherit;font-weight:inherit;color:var(--ink);text-align:left;padding:0;cursor:pointer;text-decoration:underline dotted var(--muted);text-underline-offset:4px}
+.fs tr.det td{background:var(--bg);text-align:left;white-space:normal;font-family:var(--font-body);font-size:14px;padding:12px}
+.det .box{display:grid;gap:8px;position:sticky;left:0;width:min(640px,calc(100vw - 96px))}
+.det .box p{margin:0}
+.det .lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.det .eq{font-family:var(--font-mono);font-size:13px}
+.det .gl{font:inherit;font-size:13px;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;justify-self:start}
+.checks{display:grid;gap:8px}
+.chk{display:grid;grid-template-columns:24px 1fr;gap:10px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px}
+.chk .ic{font-weight:700;color:var(--up);font-size:16px}
+.chk .ic.i{color:var(--muted)}
+.chk b{display:block}
+.ratios{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.rcard{border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0;display:grid;gap:4px;align-content:start}
+.rcard .rn{font-weight:600}
+.rcard .rv{font-family:var(--font-mono);font-size:24px;font-variant-numeric:tabular-nums}
+.rcard .rf,.rcard .rp{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.rcard p{margin:0;font-size:13px;color:var(--ink2)}
+.gcat{margin-bottom:10px}
+.gh{font-family:var(--font-display);font-size:13px;color:var(--accent);border-bottom:1px solid var(--line);margin-top:14px;padding-bottom:2px}
+#gl dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+#gl .f{font-family:var(--font-mono);font-size:13px;color:var(--ink);background:var(--bg);border-radius:4px;padding:2px 7px;margin-top:4px;display:inline-block}
+#gl .w{font-size:13px;color:var(--ink2);margin-top:3px}
+
+.wkbar{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 14px}
+.wkg{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.wkgl{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.wkbar button.n{min-width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.wkbar button.n[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.wk{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.wk{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.wk>div:first-child{position:sticky;top:96px}}
+.wktag{font-family:var(--font-mono);font-size:12px;color:var(--accent);margin-bottom:6px}
+.paper{background:var(--paper);color:var(--paper-ink);border:1px solid var(--paper-line);border-radius:4px;overflow:auto;max-height:420px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.35;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.paper .ph{padding:12px 10px 8px;text-align:center;border-bottom:2px solid var(--paper-ink);min-width:420px}
+.paper .ph span{font-size:11px;color:#555}
+.paper table{width:100%;min-width:420px;border-collapse:collapse}
+.paper th{text-align:right;padding:5px 8px;font-weight:700;border-bottom:1px solid var(--paper-ink);white-space:nowrap}
+.paper td{padding:3px 8px;border-bottom:1px dotted var(--paper-line)}
+.paper td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper tr.sb td{font-weight:700;border-top:1px solid #777}
+.paper tr.dim td{opacity:.42}
+.paper tr.hl td{background:var(--mark);font-weight:700;opacity:1}
+.paper tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--mark-line)}
+.paper .stepn{font-style:normal;font-size:10px;font-weight:700;background:var(--paper-ink);color:var(--paper);border-radius:999px;padding:1px 7px;margin-left:8px;white-space:nowrap}
+.paper .pf{padding:6px 10px;font-size:11px;color:#555;border-top:1px solid var(--paper-line);position:sticky;bottom:0;background:var(--paper);min-width:420px}
+.paper .pf a{color:#0645AD}
+.wkx{display:grid;gap:10px;min-width:0;align-content:start}
+.wkx h3{font-size:18px;margin:0}
+.wkx p{margin:0}
+.eqbox{border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--bg);display:grid;gap:2px}
+.eqbox .f{font-size:12px;color:var(--muted);margin-top:4px}
+.eqbox .v{font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wkv{border:1px solid var(--line);border-radius:6px;padding:10px;min-width:0}
+.stk{display:flex;gap:2px;height:22px;border-radius:4px;overflow:hidden}
+.stk span{display:block;min-width:2px}
+.stkt{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.stkt td{padding:3px 4px;border-top:1px solid var(--line)}
+.stkt td:nth-child(n+2){text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.stkt .sw{margin-right:8px}
+.wkt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wkt .lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);width:100%}
+.wknav{display:flex;gap:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.item,.chip{transition:background .15s,border-color .15s}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+
+</head><body>
+<div class="wrap">
+<header><h1>MarketWatch</h1><span class="meta" id="asof">Loading the latest close…</span></header>
+<nav id="tabs" aria-label="Pages"><a href="#today">Today</a><a href="#watchlist">My stocks</a><a href="#classroom">Learn</a><a href="#spotlight">Spotlight</a><a href="#practice">Practice</a><a href="#glossary">Glossary</a></nav>
+
+<section id="recap" data-view="today">
+<h2 id="rtitle">Latest recap</h2>
+<p class="sub">Four index numbers tell you how "the market" did. Each is an average of many companies.</p>
+<div class="tiles" id="tiles"><p class="sub">Loading…</p></div>
+<div class="env" id="env" hidden></div>
+<div class="story" id="story"></div>
+<p class="src" id="rsrc"></p>
+</section>
+
+<section id="chart" data-view="today">
+<h2>Market chart, indexed to 100</h2>
+<p class="sub" id="chartsub">Each line starts at 100 on the first day, so you can compare indexes of very different sizes. Tap a name to hide or show it, and hover or touch the chart to read values.</p>
+<div class="legend" id="legend"></div>
+<div class="chartbox scroll"><div style="min-width:560px;position:relative"><svg id="svg" role="img" aria-label="Line chart of the S&P 500, Dow and Nasdaq indexed to 100 on the first day shown"></svg><div class="tip" id="tip"></div></div></div>
+<details style="margin-top:10px"><summary>View as table, with a source for each day</summary><div class="scroll"><table id="tbl"></table></div></details>
+<p class="src">Closing levels through Dec 18, 2026 come from the AP's daily "How major US stock indexes fared" reports and other news sites (each day's link is in the table above). Newer days are added automatically from public price data (Yahoo Finance, checked against Stooq or FRED when they are available), and a day is only added when the sources agree.</p>
+</section>
+
+<section id="favs" data-view="watchlist">
+<h2>Your favorites</h2>
+<p class="sub">Star the stocks, companies and industries you care about. Anything in the news that touches them jumps to the top and turns yellow. These examples are just a starting point; add your own below.</p>
+<div class="chips" id="chips"></div>
+<div style="display:flex;gap:8px;max-width:420px;margin-bottom:14px"><input type="text" id="newfav" placeholder="Add a ticker or industry, e.g. TSLA or Banks" aria-label="Add a favorite"><button class="chip" id="addfav" type="button">Add</button></div>
+<div class="news" id="news"></div>
+<p class="src" id="favnote"></p>
+</section>
+
+<section id="learn" data-view="classroom">
+<h2>Stock market from zero</h2>
+<p class="sub">Five short lessons. Each ends with a one-line recap and a quick check, and each recap shows up again in the conversation starters below.</p>
+<div class="lessons" id="lessons"></div>
+<h3 style="margin-top:18px">Use it in conversation</h3>
+<div class="say">"The S&amp;P 500 is an average of 500 big U.S. companies, so it's a quick read on the whole market."</div>
+<div class="say">"Stocks have been swinging on worries about whether AI will pay off and whether the Fed will keep raising interest rates."</div>
+<div class="say">"When 95% of the stocks in an index fall in one day, the selling is broad, not just a few big names."</div>
+</section>
+
+<section id="sim" data-view="practice">
+<h2>What if I had invested?</h2>
+<p class="sub">Pick a start day and an amount. The simulator uses real S&amp;P 500 closing levels and ignores fees, taxes and dividends. This is a learning tool, not advice, and past results do not predict future ones.</p>
+<div class="sim">
+<div>
+<label for="amt">Amount: <b id="amtv">$1,000</b></label><input type="range" id="amt" min="100" max="10000" step="100" value="1000">
+<label for="start" style="margin-top:12px">Invested at the close of</label><select id="start"></select>
+<p class="sub" style="margin-top:12px;font-size:13px">Try Nov 4 to buy near the peak, or Nov 20 to buy at the low.</p>
+</div>
+<div class="result"><div class="sub" style="margin:0" id="simlabel">Value at the latest close</div><div class="big" id="val"></div><div id="chg" style="font-family:var(--font-mono)"></div><div class="sub" style="margin:8px 0 0;font-size:13px" id="explain"></div></div>
+</div>
+</section>
+
+<section id="plive" data-view="practice">
+<h2>Paper trading: live account</h2>
+<p class="sub" id="lsub">Loading…</p>
+<p class="src" id="lasof" style="margin:-6px 0 12px"></p>
+<div class="env" id="ltoday" style="margin:0 0 14px"></div>
+<div class="tiles" id="ltiles"></div>
+<div class="sim" style="margin-top:14px">
+<div>
+<label for="linst">Fund</label><select id="linst"></select>
+<label for="lamt" style="margin-top:10px">Amount in dollars</label><input type="text" id="lamt" inputmode="decimal" value="1000">
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="act" id="lbuy" type="button">Buy</button><button class="act alt" id="lsell" type="button">Sell</button></div>
+<p class="sub" id="lmsg" aria-live="polite" style="margin-top:10px;font-size:13px"></p>
+</div>
+<div class="scroll"><table id="ltbl"></table></div>
+</div>
+<div class="key"><span><i style="border-color:var(--accent)"></i>Your account</span><span><i style="border-color:var(--muted);border-top-style:dashed"></i>Putting all $10,000 in the S&amp;P 500 on day one</span></div>
+<div class="scroll"><div style="min-width:520px"><svg id="lsvg" role="img" aria-label="Line chart of your live paper account compared with buying and holding the S&amp;P 500"></svg></div></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px"><span class="sub" id="llog" style="margin:0;font-size:13px"></span><button class="act alt" id="lreset" type="button">Start over</button></div>
+</section>
+
+<section id="timeline" data-view="classroom">
+<h2>Timeline: what moved the market</h2>
+<p class="sub">Newest first. The percent is the S&amp;P 500's move that day.</p>
+<ul class="tl" id="tl"></ul>
+<button class="act alt" id="tlmore" type="button" style="margin-top:10px" hidden>Show earlier days</button>
+</section>
+
+
+<section id="spot" data-view="spotlight">
+<h2>Daily Spotlight</h2>
+<p class="sub">Each weekday, one real company's financial statements, taken straight from the SEC's EDGAR database and explained line by line. Tap any underlined line to see what it means and how it is calculated.</p>
+<div id="sphead"><p class="sub">Loading…</p></div>
+</section>
+
+<section id="spwalk" data-view="spotlight">
+<h2>Walk through the statements</h2>
+<p class="sub">Follow the filing one step at a time. On the left, the statement as it appears in the company's report, with the lines for this step highlighted. On the right, what those lines mean, the formula with the real numbers, and a picture of where the money goes.</p>
+<div id="wkbox"></div>
+</section>
+
+<section id="spstm" data-view="spotlight">
+<h2>The three statements</h2>
+<p class="sub" id="stmsub"></p>
+<div class="seg" id="stmseg"></div>
+<div class="scroll"><table class="fs" id="fs"></table></div>
+<p class="src" id="stmsrc"></p>
+</section>
+
+<section id="spconn" data-view="spotlight">
+<h2>How the statements connect</h2>
+<p class="sub">The three statements are one story told three ways. These checks use the numbers above to show the links.</p>
+<div class="checks" id="checks"></div>
+</section>
+
+<section id="sprat" data-view="spotlight">
+<h2>Formulas that turn numbers into meaning</h2>
+<p class="sub">Raw numbers are hard to compare. Ratios divide one line by another so you can compare years, or companies of different sizes. They are calculated here from the statements.</p>
+<div class="ratios" id="ratios"></div>
+</section>
+
+<section id="spchk" data-view="spotlight">
+<h2>Check yourself and use it in conversation</h2>
+<div class="lessons" id="spquiz"></div>
+<h3 style="margin-top:18px">Say it in conversation</h3>
+<div id="spsay"></div>
+<p class="src">Educational content only, not financial advice. Numbers come from the company's filing with the SEC.</p>
+</section>
+
+<section id="glossary" data-view="glossary">
+<h2>Glossary</h2>
+<p class="sub">Look up any term from the site. Accounting terms include the formula and where the line connects on the other statements.</p>
+<input type="text" id="gq" placeholder="Search a term or a word in a definition, e.g. margin" aria-label="Search glossary" style="margin-bottom:10px">
+<div class="chips gcat" id="gcats"></div>
+<p class="sub" id="gcount" aria-live="polite" style="margin:0"></p>
+<dl id="gl"></dl>
+</section>
+
+<section data-view="today">
+<h2>Official sources and ready-made charts</h2>
+<p class="sub">Live charts and photos belong to these sites, so this page links to them instead of copying them here.</p>
+<div class="links">
+<a class="link" href="https://www.nasdaq.com/market-activity/index/comp" target="_blank" rel="noopener">Nasdaq Composite</a>
+<a class="link" href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/" target="_blank" rel="noopener">S&amp;P 500 (S&amp;P Dow Jones Indices)</a>
+<a class="link" href="https://www.nyse.com/index" target="_blank" rel="noopener">NYSE</a>
+<a class="link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">Federal Reserve meeting calendar</a>
+<a class="link" href="https://www.bls.gov/cpi/" target="_blank" rel="noopener">BLS inflation data</a>
+</div>
+<p class="src">Educational content only, not financial advice.</p>
+</section>
+</div>
+
+<script>
+/* ---------- static content ---------- */
+const KEYS=[{k:"sp",name:"S&P 500",c:"--s1"},{k:"dj",name:"Dow",c:"--s2"},{k:"nq",name:"Nasdaq",c:"--s3"}];
+const LESSONS=[
+ {t:"What is a stock?",p:"A stock is a tiny slice of ownership in a company. If the company earns more, the slice tends to become more valuable. A price goes up when more people want to buy than sell.",r:"Stock = small ownership slice; price follows buyers vs. sellers.",q:"If more people want to buy a stock than sell it, the price usually...",o:["Rises","Falls","Stays fixed"],a:0,x:"Right. Demand beats supply, so the price gets pushed up."},
+ {t:"What is an index?",p:"An index is a scoreboard for a group of stocks. The S&P 500 tracks 500 large U.S. companies, the Dow tracks 30, and the Nasdaq Composite leans toward technology. When people say \"the market fell,\" they usually mean one of these.",r:"Index = scoreboard for a group of stocks.",q:"Which index is most tilted toward tech?",o:["Dow","Nasdaq","None"],a:1,x:"Yes. On days when AI and tech stocks fall hardest, like Nov 20 (down 5.3%), the Nasdaq usually falls the most."},
+ {t:"Why do prices move?",p:"Prices move on news: company earnings, economic reports, interest rates, and changing hopes about the future. Big moves often come when reality differs from what investors expected.",r:"Prices move when news changes expectations.",q:"A strong earnings report that beats expectations most likely...",o:["Pushes the stock up","Does nothing","Always crashes it"],a:0,x:"Usually yes, though a stock can still fall if hopes were even higher. Nvidia jumped, then fell back, after beating expectations on Nov 18."},
+ {t:"Interest rates and the Fed",p:"The Federal Reserve sets a key interest rate. Higher rates make borrowing costlier and make safe bonds more attractive, which often weighs on stocks, especially pricey growth stocks. The Fed raised its key rate on Dec 9 and signaled more increases could follow.",r:"Higher rates tend to pressure stocks.",q:"Why might a rate hike hurt tech stocks?",o:["Borrowing gets costlier and safe bonds look better","It makes phones expensive","It has no link"],a:0,x:"Right. Growth stocks are valued on far-off profits, which are worth less when rates rise."},
+ {t:"Reading a daily recap",p:"Look at four things: how the indexes closed, the percent change (more useful than points), what led or lagged (sectors), and the reason given. Then ask whether the move was big or ordinary.",r:"Percent beats points; look for the why.",q:"Which is easier to compare across indexes?",o:["Points changed","Percent changed","Closing level"],a:1,x:"Percent. A 100-point move means very different things for the Dow and the S&P 500."}
+];
+/* glossary source: Term|Category|statement keys|definition|formula|why it matters|connects to */
+const GRAW=`
+SEC (Securities and Exchange Commission)|Filings||The U.S. agency that oversees public companies and the stock markets. Public companies must file regular reports with it.|||
+EDGAR|Filings||The SEC's free public database of company filings. Anyone can search a company there and read its reports.|||
+10-K|Filings||A company's annual report to the SEC. It includes audited financial statements, a description of the business and the risks it faces.|||Its three financial statements are the ones in the Daily Spotlight.
+10-Q|Filings||A shorter quarterly report with unaudited statements. It is filed for three quarters a year, and the 10-K covers the fourth.|||
+8-K|Filings||A report a company files when something important happens, such as an earnings release, a big deal or a leadership change.|||
+GAAP|Filings||Generally Accepted Accounting Principles. The rulebook U.S. companies follow so that financial statements can be compared.|||
+Fiscal year|Filings||A company's 12-month accounting year. It does not have to match the calendar year. NVIDIA's ends in late January.|||
+Audit|Filings||An independent accounting firm's check that the financial statements are fairly presented.|||
+Accrual accounting|Filings||Recording revenue when it is earned and costs when they are incurred, even if the cash moves at a different time.||This is why profit and cash flow are different numbers.|
+Financial statements|Filings||The three core reports every public company files: the income statement, the balance sheet and the cash flow statement.||They are linked, so the numbers on one show up on the others.|
+Income statement|Income statement||Shows revenue, costs and profit over a stretch of time, like a quarter or a year. Think of it as a video.|Revenue − Costs = Profit||It starts with sales at the top and ends with net income at the bottom.
+Revenue|Income statement|rev|The money a company earns from selling products or services, before any costs are taken out. Also called sales or the top line.|Price × units sold|Revenue growth shows whether demand is rising.|Everything else on the income statement is subtracted from revenue.
+Cost of revenue (COGS)|Income statement|cogs|The direct costs of making or delivering what was sold, such as materials, manufacturing and shipping. COGS stands for cost of goods sold.||The lower it is compared with revenue, the more profit is left.|Inventory on the balance sheet becomes cost of revenue when the product is sold.
+Gross profit|Income statement|gp|What is left from revenue after paying the direct costs of the product.|Revenue − Cost of revenue|It shows how profitable the product itself is, before overhead.|The first subtotal on the income statement.
+Gross margin|Ratios||Gross profit as a share of revenue.|Gross profit ÷ Revenue|Compare it across years and rivals. A falling gross margin can mean rising costs or price pressure.|
+Research and development (R&D)|Income statement|rd|Money spent designing new products and improving existing ones.||Heavy R&D is common in tech and drug companies. It is a cost today for hoped-for sales later.|One of the operating expenses.
+Selling, general and administrative (SG&A)|Income statement|sga|Marketing, sales staff, executives, offices and other overhead.||It shows how much it costs to run the company beyond making the product.|One of the operating expenses.
+Operating expenses|Income statement|opex|The costs of running the business that are not part of making the product, mainly R&D and SG&A.|R&D + SG&A (+ other operating costs)||Subtracted from gross profit to get operating income.
+Operating income|Income statement|opinc|Profit from the core business, before interest and taxes. Also called operating profit.|Gross profit − Operating expenses|It shows how well the main business performs, without one-time gains or financing choices.|The last line before interest, other income and taxes.
+Operating margin|Ratios||Operating income as a share of revenue.|Operating income ÷ Revenue|Shows how much of each sales dollar is left after the costs of running the business.|
+Interest income|Income statement|intinc|Money earned on cash and investments the company holds.||Big cash piles earn interest, which helps profit when rates are high.|
+Interest expense|Income statement|intexp|The cost of borrowed money.||It comes from the debt on the balance sheet.|Debt on the balance sheet creates interest expense on the income statement.
+Other income, net|Income statement|othinc|Gains or losses outside the main business, such as changes in the value of investments.||It can be large and one-time. Always ask whether it will repeat.|
+Total other income, net|Income statement|tototh|The sum of everything that falls between operating income and pre-tax income.|Interest income − Interest expense + Other income||
+Income before income tax|Income statement|ebt|Profit after everything except taxes. Also called pre-tax income.|Operating income + Total other income||
+Income tax expense|Income statement|tax|The taxes the company owes on its profit for the period. Some of it may be paid later.||Dividing it by pre-tax income gives the effective tax rate.|
+Effective tax rate|Ratios||The share of pre-tax profit that went to taxes.|Income tax expense ÷ Income before income tax||
+Net income|Income statement|ni|The profit left after every cost and tax. Called the bottom line.|Income before income tax − Income tax expense|It is the number most people mean when they say a company's profit.|It is the first line of the cash flow statement and it adds to retained earnings on the balance sheet.
+Net margin|Ratios||Net income as a share of revenue.|Net income ÷ Revenue|It shows how many cents of each sales dollar became profit.|
+Earnings per share (EPS)|Income statement|eps|The profit that belongs to each share of stock.|Net income ÷ Diluted shares|Stock prices are often compared with EPS in the P/E ratio.|
+Diluted shares|Income statement|shs|The average share count if employee stock awards and similar claims turned into shares. It is the cautious count.||Buybacks lower the share count, which lifts EPS even if profit stays flat.|
+Year-over-year (YoY)|Income statement||Comparing a period with the same period a year earlier. It avoids seasonal swings.|(This year ÷ Last year) − 1||
+Margin|Ratios||A profit measure shown as a share of revenue. Gross, operating and net margin each stop at a different line of the income statement.|Profit measure ÷ Revenue||
+Balance sheet|Balance sheet||A snapshot of what a company owns, owes and is worth on one date. Think of it as a photo.|Assets = Liabilities + Equity||
+Accounting equation|Balance sheet||The rule that keeps the balance sheet balanced. Everything a company owns was paid for with debt or with owners' money.|Assets = Liabilities + Shareholders' equity||
+Total assets|Balance sheet|ta|Everything the company owns or controls that has value.|Current assets + Non-current assets||The balance sheet's two sides must match: total assets equal total liabilities plus equity.
+Current assets|Balance sheet|ca|Assets expected to turn into cash within a year.|Cash + Marketable securities + Receivables + Inventories + Prepaid expenses|They are what a company can use to pay near-term bills.|
+Cash and cash equivalents|Balance sheet|cash|Cash in the bank plus very safe short-term investments.||The balance sheet's cash at year end equals last year's cash plus the change in cash from the cash flow statement.|
+Marketable securities|Balance sheet|mktsec|Investments such as bonds or stocks that can be sold quickly.||They work like extra cash.|
+Accounts receivable|Balance sheet|ar|Money customers owe for things already delivered.||If receivables grow faster than revenue, customers may be paying slowly.|Revenue is recorded when earned, but cash arrives when receivables are paid. Rising receivables reduce operating cash flow.
+Inventories|Balance sheet|inv|Products and parts waiting to be sold.||Piles of unsold inventory can signal weak demand. Too little can mean lost sales.|When it is sold, inventory moves to cost of revenue on the income statement.
+Prepaid expenses|Balance sheet|prepaid|Bills paid in advance, like insurance or software subscriptions.||They become expenses over time as the service is used.|
+Property, plant and equipment (PP&E)|Balance sheet|ppe|Buildings, machinery and computers the company owns, shown after subtracting depreciation.||It shows how much physical capacity the business has built.|Capital expenditures add to it, and depreciation reduces it.
+Operating lease assets|Balance sheet|lease|The right to use leased property, like offices or data centers.||Each lease asset has a matching lease liability for the payments owed.|
+Goodwill|Balance sheet|gw|The extra price paid for buying a company above the value of its identifiable assets.||It is not a physical asset and can be written down if an acquisition disappoints.|Rises when the company buys other companies. Acquisitions appear in the cash flow statement.
+Intangible assets|Balance sheet|intang|Valuable things you cannot touch, like patents, trademarks and customer relationships.||They are spread out as amortization over their useful lives.|
+Deferred income tax assets|Balance sheet|dta|A tax benefit the company expects to use in future years.|||
+Non-marketable equity securities|Balance sheet|nmeq|Ownership stakes in other companies, often private ones, that cannot be sold quickly.||Their value can swing, which shows up as other income.|
+Other assets|Balance sheet|othassets|Assets that do not fit the other lines.|||
+Liabilities|Balance sheet|tl|Everything the company owes.|Current liabilities + Long-term liabilities||
+Current liabilities|Balance sheet|cl|Bills and debts due within a year.|Accounts payable + Accrued liabilities + Short-term debt (+ other)|They are compared with current assets to check whether the company can pay what is due.|
+Accounts payable|Balance sheet|ap|Money the company owes suppliers for things it has already received.||Paying suppliers later keeps cash in the company longer.|
+Accrued liabilities|Balance sheet|accrued|Costs that have been incurred but not yet paid, such as wages, bonuses and taxes owed.|||
+Short-term debt|Balance sheet|std|Borrowing that must be repaid within a year.|||
+Long-term debt|Balance sheet|ltd|Borrowing due in more than a year, like bonds and loans.||More debt means more risk if profits fall.|Interest expense on the income statement is the cost of this debt.
+Long-term operating lease liabilities|Balance sheet|ltlease|Lease payments owed beyond the next year.|||
+Other long-term liabilities|Balance sheet|othltl|Debts and obligations due after a year that do not fit another line.|||
+Shareholders' equity|Balance sheet|eq|The owners' stake in the company. What would be left if all debts were paid.|Assets − Liabilities||Retained earnings and paid-in capital are its main parts.
+Paid-in capital|Balance sheet|apic|Money shareholders paid the company for its shares. This line combines common stock and additional paid-in capital.|||
+Retained earnings|Balance sheet|re|The total profit a company has kept over its life instead of paying it out.|Last year's retained earnings + Net income − Dividends and other payouts||Net income adds to it each year. Dividends and buybacks reduce it.
+Accumulated other comprehensive income|Balance sheet|aoci|Gains and losses that have not yet reached net income, such as changes in the value of some bonds.|||
+Total liabilities and shareholders' equity|Balance sheet|tle|The right-hand side of the balance sheet. It must equal total assets.|Liabilities + Shareholders' equity||
+Working capital|Balance sheet||The short-term cushion a company has to run its daily operations.|Current assets − Current liabilities||
+Book value|Balance sheet||Shareholders' equity as the accounting records it. It can differ a lot from the stock market's view of the company's value.|Assets − Liabilities||
+Cash flow statement|Cash flow||Tracks the actual cash that moved in and out over a period. It is sorted into operating, investing and financing activities.|Operating + Investing + Financing = Change in cash|Profit can be high while cash is low, and the reverse. This statement shows the cash truth.|
+Non-cash expense|Cash flow||A cost on the income statement that does not take cash out that period, such as depreciation or stock-based pay. It is added back in the cash flow statement.|||
+Depreciation and amortization|Cash flow|da|Spreading the cost of equipment (depreciation) and intangibles (amortization) over the years they are used.||It lowers profit but no cash leaves that year, so it is added back to operating cash flow.|Reduces PP&E and intangible assets on the balance sheet.
+Stock-based compensation|Cash flow|sbc|Pay given to employees in company stock or options.||It is an expense but no cash leaves, so it is added back. It dilutes existing shareholders.|
+Operating cash flow|Cash flow|cfo|Cash produced by running the business day to day.|Net income + non-cash costs ± changes in working capital|Many analysts watch it more than profit because it is harder to flatter.|Starts with net income from the income statement.
+Capital expenditures (capex)|Cash flow|capex|Cash spent on long-lived assets like equipment and buildings.||High capex can mean growth, or just a business that needs lots of equipment.|Adds to PP&E on the balance sheet.
+Investing activities|Cash flow|cfi|Cash used to buy or sell long-term assets, other companies and investments.|||
+Share repurchase (buyback)|Cash flow|buyback|When a company buys its own shares from the market, which lowers the share count.||With fewer shares, each remaining share owns a bigger slice of profit, so EPS rises.|Reduces equity on the balance sheet.
+Dividend|Cash flow|div|A cash payment from the company to its shareholders.||It is one way profit is returned to owners.|Reduces retained earnings and cash.
+Financing activities|Cash flow|cff|Cash raised from or paid to lenders and shareholders: borrowing, repaying debt, dividends and buybacks.|||
+Change in cash|Cash flow|dcash|How much cash the company gained or lost during the period.|Operating + Investing + Financing cash flows|Added to last year's cash to get this year's balance sheet cash.|
+Free cash flow|Cash flow||Cash left after paying to keep and grow the business's equipment. It could go to owners, debt repayment or new projects.|Operating cash flow − Capital expenditures||
+Current ratio|Ratios||Whether the company can pay what it owes within a year.|Current assets ÷ Current liabilities|Above 1 usually means yes. A very high value can mean cash is sitting idle.|
+Liabilities-to-equity ratio|Ratios||How much the company owes for every dollar of owners' money.|Total liabilities ÷ Shareholders' equity|A higher number means more borrowing and more risk.|
+Return on equity (ROE)|Ratios||How much profit the company earns on the owners' money invested in it.|Net income ÷ Average shareholders' equity|It lets you compare how efficiently companies use their equity.|
+Cash conversion|Ratios||How much of profit shows up as operating cash.|Operating cash flow ÷ Net income|Near or above 1 means profit is backed by real cash.|
+P/E ratio|Ratios||How many dollars investors pay for each dollar of yearly profit per share.|Share price ÷ Earnings per share|A high P/E means investors expect strong growth, or the stock is expensive.|
+Market capitalization|Ratios||The total value the stock market puts on a company.|Share price × Shares outstanding||
+Index|Markets||A scoreboard that tracks the combined performance of a group of stocks.|||
+S&P 500|Markets||An index of 500 large U.S. companies, the most common gauge of the U.S. market.|||
+Nasdaq Composite|Markets||An index of more than 3,000 stocks listed on Nasdaq, with a heavy tech tilt.|||
+Dow Jones Industrial Average|Markets||An index of 30 large U.S. companies, often just called the Dow.|||
+Russell 2000|Markets||An index of 2,000 smaller U.S. companies.|||
+Correction|Markets||A drop of 10% or more from a recent high.|||
+Sector|Markets||A group of similar businesses, like technology, energy or consumer staples.|||
+Consumer staples|Markets||Companies selling everyday needs such as food and household goods.|||
+Yield|Markets||The return on a bond. When bond yields rise, safe investments look more attractive versus stocks.|||
+Federal Reserve (the Fed)|Markets||The U.S. central bank. It sets a key interest rate that ripples through the economy.|||
+Rate hike|Markets||The Fed raising its key interest rate to cool inflation.|||
+Dot plot|Markets||A chart where each Fed policymaker marks where they expect interest rates to go.|||
+Inflation|Markets||The pace at which prices rise across the economy.|||
+CPI|Markets||The Consumer Price Index, the main monthly report on inflation.|||
+Producer prices (PPI)|Markets||A measure of wholesale prices that businesses pay, an early hint about inflation.|||
+Earnings|Markets||A company's profit, reported every three months.|||The income statement is where earnings come from.
+Bull and bear market|Markets||A bull market is a long rise in prices. A bear market is a long fall.|||
+ETF|Markets||A fund that holds many stocks and trades like a single stock, like XLK for the tech sector.|||
+Volatility|Markets||How sharply prices swing. High volatility means big, fast moves.|||
+Ticker|Markets||The short code for a stock, like NVDA for Nvidia.|||
+Stock|Investing basics||A share of ownership in a company. Owning a stock makes you a part-owner, called a shareholder, with a claim on a slice of the company's profits and assets.|||
+Share|Investing basics||A single unit of stock. If a company has 1 million shares and you own 10,000, you own 1% of it.|Shares outstanding × share price = market capitalization||
+Shareholder|Investing basics||Anyone who owns at least one share of a company's stock. Also called a stockholder.|||
+Common stock|Investing basics||The usual kind of stock. It usually comes with voting rights and a share of profits, and it is paid after bondholders and preferred holders if a company fails.|||
+Preferred stock|Investing basics||A type of stock that pays a fixed dividend and gets paid before common shareholders, but usually has no voting rights.|||
+Bond|Investing basics||A loan you make to a company or government. It pays you interest and returns the original amount on a set date.||Bonds are usually less risky than stocks, with lower expected returns.|
+Portfolio|Investing basics||The full collection of investments a person or fund owns.|||
+Diversification|Investing basics||Spreading money across different investments so one bad result does not sink everything. It is the idea behind "don't put all your eggs in one basket."|||
+Asset allocation|Investing basics||How a portfolio is split among stocks, bonds, cash and other assets.||Allocation usually matters more than picking single stocks.|
+Risk tolerance|Investing basics||How much loss of value an investor can stomach, in feelings and in finances, without panic selling.|||
+Return|Investing basics||The gain or loss on an investment over a period, usually shown as a percent.|(Ending value − Starting value) ÷ Starting value||
+Total return|Investing basics||Return that includes price changes plus dividends or interest received.|||
+Compound interest|Investing basics||Earning returns on your earlier returns, so growth speeds up over time.|Value = Start × (1 + rate) ^ years|Starting early matters because time does much of the work.|
+Dollar-cost averaging|Investing basics||Investing the same amount on a regular schedule, no matter the price. You buy more shares when prices are low and fewer when they are high.|||
+Buy and hold|Investing basics||A strategy of buying investments and keeping them for years, rather than trading in and out.|||
+Long-term vs short-term gain|Investing basics||A profit from selling something held over a year is a long-term gain, usually taxed at a lower rate. Under a year is short-term.|||
+Capital gain|Investing basics||The profit when you sell an investment for more than you paid.|Sale price − Purchase price||
+Capital loss|Investing basics||The loss when you sell an investment for less than you paid.|||
+Dividend yield|Investing basics||Yearly dividends as a share of the stock price. It shows how much income a stock pays relative to its cost.|Annual dividend per share ÷ Share price||
+Dividend payout ratio|Ratios||The share of profit a company pays out as dividends.|Dividends ÷ Net income|A very high ratio can be hard to keep up.|
+Growth stock|Investing basics||A company expected to grow faster than average. It usually reinvests profits rather than paying dividends.|||
+Value stock|Investing basics||A stock that looks cheap compared with its earnings or assets. Investors hope the market will eventually price it higher.|||
+Blue-chip stock|Investing basics||A large, well-established company with a long record of steady results.|||
+Small-cap, mid-cap, large-cap|Investing basics||Labels for a company's size by market capitalization. Large-caps are the biggest, small-caps the smallest and often more volatile.|||
+IPO (initial public offering)|Investing basics||The first time a private company sells its shares to the public on a stock exchange.|||
+Stock split|Investing basics||A company divides each share into more shares, lowering the price per share. The company's total value stays the same.||A 2-for-1 split turns one $100 share into two $50 shares.|
+Mutual fund|Investing basics||A pooled fund run by managers that holds many investments. You buy it at the end-of-day price.|||
+Index fund|Investing basics||A fund that simply copies an index, like the S&P 500, instead of picking stocks. Fees are usually low.|||
+Expense ratio|Investing basics||The yearly fee a fund charges, as a share of what you have invested.|Annual fund costs ÷ Fund assets|Small fees add up over decades.|
+Brokerage account|Investing basics||An account at a firm that lets you buy and sell investments like stocks and ETFs.|||
+401(k)|Investing basics||An employer retirement plan where you invest part of your paycheck, often with a company match.|||
+Roth IRA|Investing basics||A retirement account you fund with money you have already paid tax on. Qualified withdrawals later are tax-free.|||
+Traditional IRA|Investing basics||A retirement account where contributions may be tax-deductible, and withdrawals are taxed later.|||
+Net worth|Investing basics||What you own minus what you owe.|Assets − Liabilities|Same idea as shareholders' equity, but for a person.|
+Liquidity|Trading||How quickly something can be turned into cash without moving its price much. Cash is the most liquid. A house is not.|||
+Bid price|Trading||The highest price a buyer is currently willing to pay for a stock.|||
+Ask price|Trading||The lowest price a seller is currently willing to accept.|||
+Bid-ask spread|Trading||The gap between the bid and the ask. A narrow spread means the stock is easy to trade.|Ask price − Bid price||
+Market order|Trading||An order to buy or sell right away at the best available price.|||
+Limit order|Trading||An order to buy or sell only at a price you set or better. It may never fill.|||
+Stop-loss order|Trading||An order that sells automatically if the price falls to a set level, to limit a loss.|||
+Volume|Trading||The number of shares traded in a period. High volume means lots of activity.|||
+Exchange|Trading||A marketplace where stocks are bought and sold, like the NYSE or Nasdaq.|||
+NYSE|Trading||The New York Stock Exchange, the largest stock exchange in the world by total value of listed companies.|||
+Nasdaq|Trading||An electronic exchange known for listing many technology companies.|||
+Market maker|Trading||A firm that stands ready to buy and sell a stock all day, which keeps trading smooth.|||
+Short selling|Trading||Betting that a stock will fall by borrowing shares, selling them, and buying them back later at a lower price. Losses can be unlimited.|||
+Margin (borrowing)|Trading||Borrowing from a broker to buy investments. It magnifies gains and losses. This is a different meaning from profit margin.|||
+Leverage|Trading||Using borrowed money to try to boost returns. It also boosts losses.|||
+Day trading|Trading||Buying and selling within the same day to profit from small price moves. It is risky and most people lose money.|||
+Pre-market and after-hours|Trading||Trading before the regular 9:30 a.m. open or after the 4 p.m. close (Eastern). It has less volume and bigger swings.|||
+Trading halt|Trading||A short pause in trading a stock, often while news comes out.|||
+Circuit breaker|Trading||A rule that pauses all trading if the market falls very fast, to give investors time to think.|||
+Options|Trading||Contracts that give the right, but not the obligation, to buy or sell a stock at a set price before a set date.|||
+Call option|Trading||An option that gains value if the stock rises. It gives the right to buy at a set price.|||
+Put option|Trading||An option that gains value if the stock falls. It gives the right to sell at a set price.|||
+Futures|Trading||A contract to buy or sell something, like oil or an index, at a set price on a future date.|||
+Hedge|Trading||An investment made to reduce the risk of another one, like buying insurance.|||
+Beta|Trading||How much a stock tends to move compared with the overall market. Above 1 means it swings more than the market.|||
+Alpha|Trading||The return an investment earns above what its risk would suggest. A measure of skill.|||
+Benchmark|Trading||A standard, like the S&P 500, used to judge how well an investment did.|||
+Support and resistance|Trading||A price level where a stock often stops falling (support) or stops rising (resistance).|||
+Moving average|Trading||The average price over a set number of days, like 50 or 200. It smooths out daily noise.|||
+52-week high and low|Trading||The highest and lowest prices a stock has traded at in the past year.|||
+Rally|Markets||A period of rising prices.|||
+Sell-off|Markets||A period of heavy selling that pushes prices down.|||
+Pullback|Markets||A smaller drop, usually 5% to 10% from a recent high.|||
+Crash|Markets||A sudden, steep fall in prices, often over days.|||
+Recession|Markets||A broad slowdown in the economy, often shown by falling output, jobs and spending for several months.|||
+Bubble|Markets||When prices rise far above the real value of what is being sold, driven by excitement. Bubbles can pop.|||
+Market sentiment|Markets||The overall mood of investors, from fear to excitement.|||
+Risk-on and risk-off|Markets||Risk-on means investors buy riskier assets like stocks. Risk-off means they move to safer ones like bonds and cash.|||
+VIX|Markets||An index that measures expected stock market swings, often called the "fear gauge."|||
+Safe haven|Markets||An investment expected to hold value when markets fall, like U.S. Treasury bonds or gold.|||
+Treasury bond|Markets||A loan to the U.S. government. They are seen as very safe. Short ones are bills, long ones are bonds.|||
+Bond yield|Markets||The yearly return you get from a bond. Yields rise when bond prices fall.|||
+Yield curve|Markets||A line showing yields on bonds of different lengths. When short rates exceed long rates (an inversion), some see a recession warning.|||
+Federal funds rate|Markets||The interest rate banks charge each other overnight. The Fed's main tool for steering the economy.|||
+FOMC|Markets||The Federal Open Market Committee, the Fed group that votes on interest rates about eight times a year.|||
+Quantitative tightening|Markets||When the Fed shrinks its holdings of bonds, which pulls money out of the financial system.|||
+Monetary policy|Markets||Actions by a central bank, mainly interest rates, to control inflation and support jobs.|||
+Fiscal policy|Markets||Government spending and taxes used to influence the economy.|||
+GDP|Markets||Gross domestic product, the total value of goods and services a country makes in a period. The broadest gauge of the economy.|||
+Unemployment rate|Markets||The share of people looking for work who cannot find it.|||
+Jobs report|Markets||A monthly government report on how many jobs were added and the unemployment rate. Stocks often move on it.|||
+Core inflation|Markets||Inflation without food and energy prices, which jump around. The Fed watches it closely.|||
+Stagflation|Markets||A mix of slow growth and high inflation at the same time.|||
+Deflation|Markets||A fall in the general level of prices.|||
+Tariff|Markets||A tax on imported goods.|||
+Supply chain|Markets||The network of companies and steps that gets a product from raw materials to a customer.|||
+Commodity|Markets||A basic good traded in bulk, like oil, gold or wheat.|||
+Currency exchange rate|Markets||The price of one country's money in another's. It affects companies that sell overseas.|||
+Artificial intelligence (AI) stocks|Markets||Shares of companies building or selling AI chips, software and services. They have driven much of recent market swings.|||
+Semiconductor|Markets||A chip that powers computers, phones and AI. Companies like Nvidia design them.|||
+Guidance|Markets||A company's own forecast of its coming sales and profit. Stocks often move more on guidance than on past results.|||
+Earnings surprise|Markets||When reported profit is above or below what analysts expected.|||
+Consensus estimate|Markets||The average forecast from analysts covering a company.|||
+Analyst rating|Markets||A recommendation from a Wall Street analyst, such as buy, hold or sell.|||
+Insider trading|Markets||Trading based on important information the public does not have. It is illegal. Insiders can legally trade if they report it.|||
+Activist investor|Markets||An investor who buys a big stake to push a company to change.|||
+Merger and acquisition (M&A)|Markets||When companies combine (merger) or one buys another (acquisition).|||
+Spin-off|Markets||When a company splits off part of itself into a new, separate public company.|||
+Bankruptcy|Markets||A legal process for a company that cannot pay its debts. Stockholders are paid last and often get nothing.|||
+EBITDA|Income statement||Earnings before interest, taxes, depreciation and amortization. A rough measure of operating profit before those items.|Operating income + Depreciation and amortization|Analysts use it to compare companies with different debt and tax situations, but it ignores real costs like capex.|
+Gross profit vs net profit|Ratios||Gross profit is revenue minus direct costs. Net profit is what is left after every cost and tax.||Comparing both shows where the money disappears along the way.|
+Return on assets (ROA)|Ratios||How much profit a company earns from everything it owns.|Net income ÷ Total assets||
+Debt-to-equity ratio|Ratios||How much debt a company uses compared with owners' money.|Total debt ÷ Shareholders' equity|Higher means more borrowing and more risk.|
+Interest coverage ratio|Ratios||How many times a company can pay its interest bill from operating profit.|Operating income ÷ Interest expense||
+Quick ratio|Ratios||A stricter version of the current ratio that leaves out inventory.|(Cash + Securities + Receivables) ÷ Current liabilities||
+Price-to-sales (P/S) ratio|Ratios||Stock price compared with sales per share. Useful for companies that do not yet earn a profit.|Market cap ÷ Revenue||
+Price-to-book (P/B) ratio|Ratios||Stock price compared with book value per share.|Market cap ÷ Book value||
+PEG ratio|Ratios||The P/E ratio divided by expected earnings growth, so fast growers can be compared fairly.|P/E ÷ Expected annual EPS growth||
+Enterprise value|Ratios||An estimate of the whole business's price: what it would cost to buy it, including its debt, minus its cash.|Market cap + Debt − Cash||
+Book value per share|Ratios||Shareholders' equity divided by shares outstanding.|Equity ÷ Shares outstanding||
+Asset turnover|Ratios||How well a company uses its assets to make sales.|Revenue ÷ Total assets||
+Inventory turnover|Ratios||How many times a company sells and replaces its inventory in a year.|Cost of revenue ÷ Average inventory||
+Days sales outstanding (DSO)|Ratios||The average number of days it takes customers to pay.|Receivables ÷ Revenue × 365||
+Cash runway|Ratios||How many months a company can keep operating with its current cash at its present spending rate.|Cash ÷ Monthly cash burn||
+Burn rate|Cash flow||How fast a company spends its cash, usually per month. Common in startups.|||
+Deferred revenue|Balance sheet||Money received from a customer before the product or service is delivered. It is a liability until the work is done.|||
+Goodwill impairment|Income statement||A write-down when an acquired business turns out to be worth less than was paid.|||
+Write-off|Income statement||Removing the value of an asset from the books because it is no longer worth anything.|||
+Restructuring charge|Income statement||A one-time cost of reorganizing, such as layoffs or closing offices.|||
+One-time item|Income statement||A gain or cost that is unlikely to repeat, which can distort profit.|||
+Non-GAAP|Filings||A company's own adjusted profit figure that leaves out some costs. Always compare it with the GAAP number.|||
+Fiscal quarter|Filings||A three-month slice of a company's fiscal year, labeled Q1 to Q4.|||
+Proxy statement|Filings||A filing before the annual shareholder meeting. It lists executive pay and what shareholders will vote on.|||
+Form 4|Filings||A filing that shows when a company's executives or directors buy or sell its stock.|||
+13F|Filings||A quarterly filing where large investment managers list the stocks they hold.|||
+Risk factors|Filings||The section of a 10-K where a company lists what could hurt its business.|||
+MD&A|Filings||Management's Discussion and Analysis, where a company's leaders explain the results in their own words.|||
+Shareholder letter|Filings||A note from a company's CEO to owners, usually with the annual report.|||
+`;
+
+/* ---------- helpers and state ---------- */
+let DATA=null,D=[],IDX=[],last=0,NEWS=[];
+const pct=(a,b)=>(b/a-1)*100, f=(n,d=2)=>n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=n=>(n>=0?"+":"−")+f(Math.abs(n))+"%";
+const sg1=n=>n==null?"n/a":(n>=0?"+":"−")+Math.abs(n).toFixed(1)+"%";
+const usd=n=>"$"+f(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function build(){D=DATA.days.map(d=>d.label);IDX=KEYS.map(k=>({...k,v:DATA.days.map(d=>d[k.k])}));last=D.length-1;NEWS=DATA.news||[]}
+
+/* ---------- recap ---------- */
+function renderRecap(){
+  const L=DATA.latest;
+  document.getElementById("asof").textContent="Latest close: "+L.asof+" · your daily market classroom";
+  document.getElementById("rtitle").textContent=L.title;
+  const col={sp:"--s1",dj:"--s2",nq:"--s3",ru:"--s4"};
+  document.getElementById("tiles").innerHTML=L.tiles.map(x=>`<div class="tile"><div class="n"><span class="sw" style="background:var(${col[x.key]||"--s4"})"></span>${esc(x.name)}</div><div class="v">${f(x.close)}</div><div class="d ${x.day>=0?"up":"down"}">${x.day>=0?"▲":"▼"} ${sg1(x.day)} today</div><div class="w">Week ${sg1(x.week)} · Year ${sg1(x.ytd)}<br>${esc(x.about)}</div></div>`).join("");
+  const env=document.getElementById("env");
+  if(L.env){env.hidden=false;env.innerHTML=`<span class="pill ${esc(L.env.label.toLowerCase())}">${esc(L.env.label)}</span><span><b>Market environment.</b> ${esc(L.env.why)}</span>`}
+  document.getElementById("story").innerHTML=L.story.map(s=>`<p><b>${esc(s.h)}</b> ${esc(s.t)}</p>`).join("");
+  document.getElementById("rsrc").innerHTML="Sources: "+L.sources.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(" · ");
+}
+
+/* ---------- chart ---------- */
+const vis={sp:true,dj:true,nq:true};
+const W=720,H=320,M={l:44,r:84,t:16,b:30};
+function draw(){
+  const act=IDX.filter(i=>vis[i.k]); const svg=document.getElementById("svg");
+  const series=act.map(i=>({i,ys:i.v.map(v=>v/i.v[0]*100)}));
+  const all=series.flatMap(s=>s.ys); const lo=Math.floor((Math.min(...all,95))-1),hi=Math.ceil(Math.max(...all,105)+1);
+  const x=n=>M.l+n*(W-M.l-M.r)/(D.length-1), y=v=>M.t+(hi-v)*(H-M.t-M.b)/(hi-lo);
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.style.width="100%";
+  const step=Math.max(1,Math.ceil(D.length/8)),r=D.length>16?2.6:3.5;
+  let g="";
+  for(let t=Math.ceil(lo/2)*2;t<=hi;t+=2){g+=`<line x1="${M.l}" x2="${W-M.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" ${t===100?'stroke-width="1.5" stroke-dasharray="4 3"':''}/><text x="${M.l-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${t}</text>`}
+  D.forEach((d,n)=>{if(n%step===0||n===last){g+=`<text x="${x(n)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${d}</text>`}});
+  series.forEach(s=>{const col=`var(${s.i.c})`;
+    g+=`<polyline fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" points="${s.ys.map((v,n)=>x(n)+","+y(v)).join(" ")}"/>`;
+    s.ys.forEach((v,n)=>{g+=`<circle cx="${x(n)}" cy="${y(v)}" r="${r}" fill="${col}" stroke="var(--surface)" stroke-width="1.5"/>`});
+    g+=`<text x="${x(last)+8}" y="${y(s.ys[last])+4}" font-size="12" fill="var(--ink)">${s.i.name} ${s.ys[last].toFixed(1)}</text>`;});
+  g+=`<line id="cur" y1="${M.t}" y2="${H-M.b}" stroke="var(--ink2)" stroke-width="1" style="display:none"/><rect id="hit" x="${M.l}" y="${M.t}" width="${W-M.l-M.r}" height="${H-M.t-M.b}" fill="transparent"/>`;
+  svg.innerHTML=g;
+  const hit=document.getElementById("hit"),cur=document.getElementById("cur"),tip=document.getElementById("tip");
+  const move=e=>{const rc=svg.getBoundingClientRect();const px=((e.touches?e.touches[0].clientX:e.clientX)-rc.left)*W/rc.width;let n=Math.round((px-M.l)/((W-M.l-M.r)/(D.length-1)));n=Math.max(0,Math.min(last,n));
+    cur.style.display="";cur.setAttribute("x1",x(n));cur.setAttribute("x2",x(n));
+    tip.innerHTML=`<b>${D[n]}</b>`+series.map(s=>`<div><span>${s.i.name}</span><span>${s.ys[n].toFixed(1)} · ${f(s.i.v[n],0)}</span></div>`).join("");
+    tip.style.display="block";const tx=x(n)*rc.width/W;tip.style.left=Math.min(tx+14,rc.width-170)+"px";tip.style.top="8px"};
+  hit.addEventListener("mousemove",move);hit.addEventListener("touchmove",move,{passive:true});hit.addEventListener("touchstart",move,{passive:true});
+  hit.addEventListener("mouseleave",()=>{cur.style.display="none";tip.style.display="none"});
+}
+function renderChart(){
+  document.getElementById("chartsub").textContent=`Each line starts at 100 on ${D[0]}, so you can compare indexes of very different sizes. Tap a name to hide or show it, and hover or touch the chart to read values.`;
+  document.getElementById("legend").innerHTML=IDX.map(i=>`<button type="button" aria-pressed="${vis[i.k]}" data-k="${i.k}"><span class="sw" style="background:var(${i.c})"></span>${i.name}</button>`).join("");
+  document.getElementById("tbl").innerHTML="<tr><th>Day</th>"+IDX.map(i=>`<th>${i.name}</th>`).join("")+"<th>Source</th></tr>"+DATA.days.slice().reverse().map(d=>`<tr><td>${d.label}</td><td>${f(d.sp)}</td><td>${f(d.dj)}</td><td>${f(d.nq)}</td><td><a class="link" href="${esc(d.src||"#")}" target="_blank" rel="noopener">link</a></td></tr>`).join("");
+  draw();
+}
+document.getElementById("legend").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!DATA)return;const k=b.dataset.k;const on=Object.values(vis).filter(Boolean).length;if(vis[k]&&on===1)return;vis[k]=!vis[k];b.setAttribute("aria-pressed",vis[k]);draw()});
+
+/* ---------- favorites ---------- */
+const EX=["NVDA","AMD","AVGO","TSLA","Semiconductors","AI","Technology","Energy","Fed","Rates"];
+let favs=new Set(),custom=[],favDb=null;
+try{const s=JSON.parse(localStorage.getItem("mw-favs")||"null");if(s){favs=new Set(s.favs||[]);custom=s.custom||[]}}catch(e){}
+function saveLocal(){try{localStorage.setItem("mw-favs",JSON.stringify({favs:[...favs],custom}))}catch(e){}}
+async function toggle(name,on){
+  if(on)favs.add(name);else favs.delete(name);saveLocal();renderFavs();
+  if(favDb){try{const key=encodeURIComponent(name).replace(/%/g,"_");const ref=favDb.collection("favorites").doc(key);if(on)await ref.set({name,custom:custom.includes(name)});else await ref.delete()}catch(e){}}
+}
+function renderFavs(){
+  const names=[...EX,...custom.filter(c=>!EX.includes(c))];
+  document.getElementById("chips").innerHTML=names.map(n=>`<button type="button" class="chip" data-n="${esc(n)}" aria-pressed="${favs.has(n)}"><span class="star">${favs.has(n)?"★":"☆"}</span>${esc(n)}</button>`).join("");
+  const hasFav=t=>t.some(x=>[...favs].some(f=>f.toLowerCase()===x.toLowerCase()));
+  const items=NEWS.map((n,i)=>({...n,fav:hasFav(n.tags||[]),i})).sort((a,b)=>(b.fav-a.fav)||a.i-b.i);
+  document.getElementById("news").innerHTML=items.length?items.map(n=>`<div class="item ${n.fav?"fav":""}"><div><b>${n.fav?'<span class="badge">YOUR FAVORITE</span>':""}${esc(n.h)}</b></div><div style="color:var(--ink2);font-size:14px">${esc(n.b)}</div>${n.u&&/^https:\/\//.test(n.u)?`<div style="margin-top:4px"><a class="link" href="${esc(n.u)}" target="_blank" rel="noopener">Read the source</a></div>`:""}<div class="t">${(n.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>`).join(""):'<p class="sub">News loads with the latest data.</p>';
+  document.getElementById("favnote").textContent=favs.size?`${items.filter(i=>i.fav).length} of ${items.length} stories touch your ${favs.size} favorite${favs.size>1?"s":""}.`:"Star something above to see it highlighted here.";
+}
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;toggle(b.dataset.n,!favs.has(b.dataset.n))});
+function addCustom(){const el=document.getElementById("newfav");const v=el.value.trim().slice(0,30);if(!v)return;if(!custom.includes(v)&&!EX.includes(v))custom.push(v);el.value="";toggle(v,true)}
+document.getElementById("addfav").addEventListener("click",addCustom);
+document.getElementById("newfav").addEventListener("keydown",e=>{if(e.key==="Enter")addCustom()});
+renderFavs();
+(async()=>{try{const db=await claude.use("db");if(!db)return;favDb=db;const t=setTimeout(()=>{},10000);
+  db.collection("favorites").onSnapshot(s=>{clearTimeout(t);if(s.metadata.fromCache&&s.empty)return;const names=s.docs.map(d=>d.data()||{}).filter(d=>d.name);
+    if(names.length||!s.metadata.fromCache){names.forEach(d=>{if(d.custom&&!custom.includes(d.name))custom.push(d.name)});favs=new Set(names.map(d=>d.name));saveLocal();renderFavs()}},()=>{});
+}catch(e){}})();
+
+/* ---------- lessons ---------- */
+document.getElementById("lessons").innerHTML=LESSONS.map((l,i)=>`<div class="lesson quiz" data-i="${i}"><div class="step">LESSON ${i+1} OF ${LESSONS.length}</div><h3>${l.t}</h3><p>${l.p}</p><div class="recap"><b>Recap:</b> ${l.r}</div><div><b style="font-size:14px">Check yourself:</b> ${l.q}${l.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join("")}<div class="fb" aria-live="polite"></div></div></div>`).join("");
+document.getElementById("lessons").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const box=b.closest(".lesson");const l=LESSONS[box.dataset.i];const j=+b.dataset.j;
+  box.querySelectorAll(".opt").forEach(o=>o.classList.remove("right","wrong"));b.classList.add(j===l.a?"right":"wrong");
+  box.querySelector(".fb").textContent=j===l.a?l.x:"Not quite. Try another answer."});
+
+/* ---------- simulator ---------- */
+const st=document.getElementById("start");
+function renderSim(){
+  const keep=st.value;
+  st.innerHTML=D.slice(0,-1).map((d,n)=>`<option value="${n}">${d}, 2026 (S&amp;P ${f(IDX[0].v[n])})</option>`).join("");
+  st.value=keep&&+keep<last?keep:"2";
+  document.getElementById("simlabel").textContent="Value at the "+D[last]+" close";
+  sim();
+}
+function sim(){if(!DATA)return;const amt=+document.getElementById("amt").value,n=+st.value,sp=IDX[0].v;const end=amt*sp[last]/sp[n],c=pct(sp[n],sp[last]);
+  document.getElementById("amtv").textContent="$"+amt.toLocaleString("en-US");
+  document.getElementById("val").textContent="$"+f(end);
+  const ch=document.getElementById("chg");ch.className=c>=0?"up":"down";ch.textContent=`${c>=0?"▲":"▼"} ${sg(c)} (${end-amt>=0?"+":"−"}$${f(Math.abs(end-amt))})`;
+  document.getElementById("explain").textContent=`The S&P 500 went from ${f(sp[n])} to ${f(sp[last])}. Your money moves by the same percent: ${amt.toLocaleString("en-US")} × ${f(sp[last])} ÷ ${f(sp[n])}.`}
+document.getElementById("amt").addEventListener("input",sim);st.addEventListener("change",sim);
+
+/* ---------- timeline + glossary ---------- */
+let tlAll=false;
+function renderTimeline(){
+  const rows=DATA.days.map((d,i)=>({d,c:i?pct(DATA.days[i-1].sp,d.sp):null})).reverse();
+  const show=tlAll?rows:rows.slice(0,8);
+  document.getElementById("tl").innerHTML=show.map(({d,c})=>`<li><div><div class="d">${esc(d.label)}</div><div class="m ${c==null?"":c>=0?"up":"down"}">${c==null?"start":sg(c)}</div></div><div>${esc(d.why)}</div></li>`).join("");
+  const b=document.getElementById("tlmore");b.hidden=tlAll||rows.length<=8;
+}
+document.getElementById("tlmore").addEventListener("click",()=>{tlAll=true;renderTimeline()});
+/* (glossary code lives in the spotlight block below) */
+
+/* ---------- glossary (Markets + accounting) ---------- */
+const GLOSS=GRAW.trim().split("\n").map(l=>{const p=l.split("|");return{t:p[0],c:p[1],k:p[2]||"",d:p[3],f:p[4]||"",w:p[5]||"",x:p[6]||""}}).sort((a,b)=>a.t.localeCompare(b.t));
+const TB={};GLOSS.forEach(g=>{if(g.k)g.k.split(",").forEach(k=>{TB[k]=g})});
+const GCATS=["All","Investing basics","Trading","Markets","Filings","Income statement","Balance sheet","Cash flow","Ratios"];
+let gcat="All";
+function renderGloss(){
+  const q=document.getElementById("gq").value.trim().toLowerCase();
+  document.getElementById("gcats").innerHTML=GCATS.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===gcat}">${esc(c)}</button>`).join("");
+  const list=GLOSS.filter(g=>(gcat==="All"||g.c===gcat)&&(!q||(g.t+" "+g.d+" "+g.f).toLowerCase().includes(q)));
+  document.getElementById("gcount").textContent=list.length+(list.length===1?" term":" terms");
+  let out="",L="";
+  for(const g of list){
+    const ch=g.t[0].toUpperCase();
+    if(!q&&ch!==L){L=ch;out+=`<div class="gh">${esc(ch)}</div>`}
+    out+=`<div id="g-${esc(g.t.replace(/\W+/g,"-"))}"><dt>${esc(g.t)} <span class="tag">${esc(g.c)}</span></dt><dd>${esc(g.d)}`
+      +(g.f?`<div><span class="f">${esc(g.f)}</span></div>`:"")
+      +(g.w?`<div class="w"><b>Why it matters:</b> ${esc(g.w)}</div>`:"")
+      +(g.x?`<div class="w"><b>Connects to:</b> ${esc(g.x)}</div>`:"")+`</dd></div>`;
+  }
+  document.getElementById("gl").innerHTML=out||"<dd>No match. Try a shorter word.</dd>";
+}
+document.getElementById("gq").addEventListener("input",renderGloss);
+document.getElementById("gcats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gcat=b.dataset.c;renderGloss()});
+function openGloss(term){document.getElementById("gq").value=term;gcat="All";renderGloss();if(location.hash==="#glossary"){window.scrollTo(0,0)}else location.hash="glossary"}
+renderGloss();
+
+/* ---------- Daily Spotlight ---------- */
+let spI=0,spSt="income",spCommon=false,spOpen=null;
+const fm=(v,dec=0)=>{if(v==null)return"–";const s=Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});return v<0?"("+s+")":(v===0?"—":s)};
+const gv=(E,st,k,i)=>{const r=(E[st]||[]).find(r=>r.k===k);return r&&r.v[i]!=null?r.v[i]:null};
+const CALC={gp:"rev-cogs",opex:"rd+sga",opinc:"gp-opex",tototh:"intinc-intexp+othinc",ebt:"opinc+tototh",ni:"ebt-tax",ca:"cash+mktsec+ar+inv+prepaid",cl:"ap+accrued+std",tle:"tl+eq",dcash:"cfo+cfi+cff"};
+function calcFor(E,st,k,i){
+  const ex=CALC[k];if(!ex||(k==="ni"&&st!=="income"))return null;
+  const rows=E[st]||[];let tot=0;const bits=[];
+  for(const m of ex.matchAll(/([+-]?)(\w+)/g)){
+    const r=rows.find(r=>r.k===m[2]);if(!r||r.v[i]==null)return null;
+    const s=m[1]==="-"?-1:1;tot+=s*r.v[i];bits.push({s,l:r.l,v:r.v[i]});
+  }
+  return{tot,bits};
+}
+const STM={
+  income:{n:"Income statement",q:"What happened over the year",cols:"cols",base:"rev",bl:"% of revenue"},
+  balance:{n:"Balance sheet",q:"Where things stand on the last day",cols:"balCols",base:"ta",bl:"% of total assets"},
+  cash:{n:"Cash flow",q:"Where the cash actually went",cols:"cols"}
+};
+function spE(){const a=DATA&&DATA.spotlights;return a&&a[spI]?a[spI]:null}
+
+function renderSpot(){
+  const E=spE();
+  const head=document.getElementById("sphead");
+  const none='<p class="sub">No spotlight yet. The first one appears after the next daily update.</p>';
+  if(!E){head.innerHTML=none;["spwalk","spstm","spconn","sprat","spchk"].forEach(id=>document.getElementById(id).style.display="none");return}
+  ["spwalk","spstm","spconn","sprat","spchk"].forEach(id=>document.getElementById(id).style.display="");
+  const opts=DATA.spotlights.map((s,i)=>`<option value="${i}"${i===spI?" selected":""}>${esc(s.date)} · ${esc(s.company)} (${esc(s.ticker)})</option>`).join("");
+  head.innerHTML=
+   (DATA.spotlights.length>1?`<label for="sppick">Spotlight date</label><select id="sppick" style="max-width:420px;margin-bottom:12px">${opts}</select>`:"")
+   +`<div class="co"><h3>${esc(E.company)}</h3><span class="tk">${esc(E.ticker)}</span><a class="link" href="${esc(E.url)}" target="_blank" rel="noopener">Open the filing on SEC.gov</a></div>`
+   +`<div class="meta2">Form ${esc(E.form)} · ${esc(E.period)} · ${esc(E.units)}</div>`
+   +`<p>${esc(E.why)}${E.whyUrl?` <a class="link" href="${esc(E.whyUrl)}" target="_blank" rel="noopener">Press release</a>`:""}</p>`
+   +`<h3 style="margin-top:14px">What to notice</h3><ul class="notice">${(E.notice||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`
+   +`<div class="how"><div><b>1. Income statement</b>What happened over the year: sales, costs, profit. Like a video.</div><div><b>2. Balance sheet</b>What the company owns and owes on one day. Like a photo.</div><div><b>3. Cash flow</b>Where the cash really came from and went. The reality check.</div></div>`;
+  const pk=document.getElementById("sppick");if(pk)pk.addEventListener("change",e=>{spI=+e.target.value;spOpen=null;wkI=0;renderSpot()});
+  renderWalk(E);renderStm();renderConnect(E);renderRatios(E);renderSpQuiz(E);
+}
+
+function renderStm(){
+  const E=spE();if(!E)return;
+  const S=STM[spSt];
+  document.getElementById("stmsub").textContent=S.q+". Dollar amounts are "+E.units+". Numbers in parentheses are outflows or subtractions.";
+  document.getElementById("stmseg").innerHTML=Object.keys(STM).map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===spSt}">${STM[k].n}</button>`).join("")
+    +(S.base?`<button type="button" class="tog" data-common="1" aria-pressed="${spCommon}">Show ${S.bl}</button>`:"");
+  const cols=E[S.cols]||E.cols;const rows=E[spSt];
+  const baseRow=S.base?rows.find(r=>r.k===S.base):null;
+  const showC=spCommon&&baseRow;
+  let h=`<tr><th>${esc(S.n)}</th>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}${showC?`<th>${esc(S.bl)} (latest)</th>`:""}</tr>`;
+  const nc=cols.length+1+(showC?1:0);
+  for(const r of rows){
+    const g=TB[r.k];const id=spSt+":"+r.k;const open=spOpen===id;
+    const label=g?`<button type="button" class="rowbtn" data-r="${esc(r.k)}" aria-expanded="${open}">${esc(r.l)}</button>`:esc(r.l);
+    h+=`<tr class="${r.sub?"sub":""} ${r.total?"total":""} ${open?"open":""}"><td>${label}</td>${cols.map((c,i)=>`<td>${fm(r.v[i],r.dec||0)}</td>`).join("")}${showC?`<td>${r.dec?"":(baseRow.v[0]?(r.v[0]/baseRow.v[0]*100).toFixed(1)+"%":"")}</td>`:""}</tr>`;
+    if(open&&g)h+=`<tr class="det"><td colspan="${nc}">${detailHtml(E,spSt,r,g)}</td></tr>`;
+  }
+  document.getElementById("fs").innerHTML=h;
+  document.getElementById("stmsrc").innerHTML=`Source: <a class="link" href="${esc(E.url)}" target="_blank" rel="noopener">${esc(E.company)} Form ${esc(E.form)} on SEC.gov</a>. Latest column is first. Tap a line to open its explanation.`;
+}
+function detailHtml(E,st,r,g){
+  const c=calcFor(E,st,r.k,0);let eq="";
+  if(c){
+    const words=c.bits.map((b,j)=>(j?(b.s<0?" − ":" + "):(b.s<0?"− ":""))+b.l).join("");
+    const nums=c.bits.map((b,j)=>(j?(b.s<0?" − ":" + "):(b.s<0?"− ":""))+fm(Math.abs(b.v))).join("");
+    eq=`<p><span class="lbl">With this company's numbers (${esc((E[STM[st].cols]||E.cols)[0])})</span><span class="eq">${esc(words)}<br>${esc(nums)} = ${fm(c.tot)}</span></p>`;
+  }
+  return`<div class="box"><p><span class="lbl">${esc(g.c)}</span><b>${esc(g.t)}</b>: ${esc(g.d)}</p>`
+   +(g.f?`<p><span class="lbl">Formula</span><span class="eq">${esc(g.f)}</span></p>`:"")+eq
+   +(g.w?`<p><span class="lbl">Why it matters</span>${esc(g.w)}</p>`:"")
+   +(g.x?`<p><span class="lbl">Connects to</span>${esc(g.x)}</p>`:"")
+   +`<button type="button" class="gl" data-gl="${esc(g.t)}">See it in the glossary</button></div>`;
+}
+document.getElementById("stmseg").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.s){spSt=b.dataset.s;spOpen=null;if(!STM[spSt].base)spCommon=false;renderStm()}
+  else if(b.dataset.common){spCommon=!spCommon;renderStm()}
+});
+document.getElementById("fs").addEventListener("click",e=>{
+  const g=e.target.closest("[data-gl]");if(g){openGloss(g.dataset.gl);return}
+  const b=e.target.closest(".rowbtn");if(!b)return;
+  const id=spSt+":"+b.dataset.r;spOpen=spOpen===id?null:id;renderStm();
+});
+
+function renderConnect(E){
+  const it=[],ni1=gv(E,"income","ni",0),ni2=gv(E,"cash","ni",0);
+  if(ni1!=null&&ni2!=null)it.push({ok:ni1===ni2,t:"The bottom line becomes the starting line",d:`Net income on the income statement (${fm(ni1)}) is the first line of the cash flow statement (${fm(ni2)}). The cash flow statement then adjusts it for things that are not cash.`});
+  const c1=gv(E,"balance","cash",1),dc=gv(E,"cash","dcash",0),c0=gv(E,"balance","cash",0);
+  if(c1!=null&&dc!=null&&c0!=null)it.push({ok:c1+dc===c0,t:"Cash ties out between two statements",d:`Cash at the start of the year (${fm(c1)}, last year's balance sheet) plus the change in cash (${fm(dc)}) is ${fm(c1+dc)}. That equals cash on this year's balance sheet (${fm(c0)}).`});
+  const ta=gv(E,"balance","ta",0),tl=gv(E,"balance","tl",0),eq=gv(E,"balance","eq",0);
+  if(ta!=null&&tl!=null&&eq!=null)it.push({ok:ta===tl+eq,t:"The balance sheet balances",d:`Assets (${fm(ta)}) equal liabilities (${fm(tl)}) plus shareholders' equity (${fm(eq)}), which adds up to ${fm(tl+eq)}. Every asset was paid for with debt or with owners' money.`});
+  const re0=gv(E,"balance","re",0),re1=gv(E,"balance","re",1),ni=ni1;
+  if(re0!=null&&re1!=null&&ni!=null){
+    const bb=gv(E,"cash","buyback",0),dv=gv(E,"cash","div",0);
+    const back=(bb!=null||dv!=null)?-((bb||0)+(dv||0)):null;
+    it.push({ok:null,t:"Profit piles up in retained earnings",d:`Retained earnings changed by ${fm(re0-re1)} (from ${fm(re1)} to ${fm(re0)}). Net income was ${fm(ni)}. The gap of ${fm(ni-(re0-re1))} is mostly money handed back to owners.`+(back!=null?` The cash flow statement shows ${fm(back)} spent on buybacks and dividends.`:"")});
+  }
+  const ar0=gv(E,"balance","ar",0),ar1=gv(E,"balance","ar",1),iv0=gv(E,"balance","inv",0),iv1=gv(E,"balance","inv",1),cfo=gv(E,"cash","cfo",0);
+  if(ar0!=null&&ar1!=null&&iv0!=null&&iv1!=null&&cfo!=null&&ni!=null)it.push({ok:null,t:"Why profit and cash differ",d:`Net income was ${fm(ni)} but operating cash flow was ${fm(cfo)}. Receivables went from ${fm(ar1)} to ${fm(ar0)} and inventories from ${fm(iv1)} to ${fm(iv0)}. When customers owe more or stock piles up, profit is recorded but cash has not arrived yet.`});
+  document.getElementById("checks").innerHTML=it.map(x=>`<div class="chk"><span class="ic ${x.ok==null?"i":""}" aria-hidden="true">${x.ok==null?"i":(x.ok?"✓":"✗")}</span><div><b>${esc(x.t)}</b>${esc(x.d)}</div></div>`).join("")||'<p class="sub">Not enough lines to show the links for this company.</p>';
+}
+
+const RT=[
+ {n:"Revenue growth",f:"(Revenue this year ÷ Revenue last year) − 1",ys:2,g:"Year-over-year (YoY)",fn:(E,i)=>{const a=gv(E,"income","rev",i),b=gv(E,"income","rev",i+1);return a!=null&&b?{v:a/b-1,w:`(${fm(a)} ÷ ${fm(b)}) − 1`}:null},fmt:"p",m:v=>`Sales ${v>=0?"grew":"shrank"} ${(Math.abs(v)*100).toFixed(1)}% compared with the year before.`},
+ {n:"Gross margin",f:"Gross profit ÷ Revenue",ys:3,g:"Gross margin",fn:(E,i)=>{const a=gv(E,"income","gp",i),b=gv(E,"income","rev",i);return a!=null&&b?{v:a/b,w:`${fm(a)} ÷ ${fm(b)}`}:null},fmt:"p",m:v=>`Of every $1 of sales, ${(v).toFixed(2).replace(/^/,"$")} is left after the direct cost of the product.`},
+ {n:"Operating margin",f:"Operating income ÷ Revenue",ys:3,g:"Operating margin",fn:(E,i)=>{const a=gv(E,"income","opinc",i),b=gv(E,"income","rev",i);return a!=null&&b?{v:a/b,w:`${fm(a)} ÷ ${fm(b)}`}:null},fmt:"p",m:v=>`Of every $1 of sales, $${v.toFixed(2)} is left after the costs of running the business.`},
+ {n:"Net margin",f:"Net income ÷ Revenue",ys:3,g:"Net margin",fn:(E,i)=>{const a=gv(E,"income","ni",i),b=gv(E,"income","rev",i);return a!=null&&b?{v:a/b,w:`${fm(a)} ÷ ${fm(b)}`}:null},fmt:"p",m:v=>`Of every $1 of sales, $${v.toFixed(2)} ends up as profit after everything, including taxes.`},
+ {n:"Current ratio",f:"Current assets ÷ Current liabilities",ys:2,g:"Current ratio",fn:(E,i)=>{const a=gv(E,"balance","ca",i),b=gv(E,"balance","cl",i);return a!=null&&b?{v:a/b,w:`${fm(a)} ÷ ${fm(b)}`}:null},fmt:"x",m:v=>`Short-term assets cover short-term bills ${v.toFixed(2)} times over. Above 1 usually means the bills can be paid.`},
+ {n:"Liabilities-to-equity",f:"Total liabilities ÷ Shareholders' equity",ys:2,g:"Liabilities-to-equity ratio",fn:(E,i)=>{const a=gv(E,"balance","tl",i),b=gv(E,"balance","eq",i);return a!=null&&b?{v:a/b,w:`${fm(a)} ÷ ${fm(b)}`}:null},fmt:"x",m:v=>`The company owes $${v.toFixed(2)} for every $1 the owners have invested.`},
+ {n:"Return on equity",f:"Net income ÷ Average shareholders' equity",ys:1,g:"Return on equity (ROE)",fn:(E,i)=>{const a=gv(E,"income","ni",i),b=gv(E,"balance","eq",i),c=gv(E,"balance","eq",i+1);return a!=null&&b!=null&&c!=null?{v:a/((b+c)/2),w:`${fm(a)} ÷ average of ${fm(b)} and ${fm(c)}`}:null},fmt:"p",m:v=>`Each $1 of owners' money produced $${v.toFixed(2)} of profit during the year.`},
+ {n:"Cash conversion",f:"Operating cash flow ÷ Net income",ys:3,g:"Cash conversion",fn:(E,i)=>{const a=gv(E,"cash","cfo",i),b=gv(E,"income","ni",i);return a!=null&&b?{v:a/b,w:`${fm(a)} ÷ ${fm(b)}`}:null},fmt:"x",m:v=>v>=1?"Profit was fully backed by cash from operations.":`Only ${(v*100).toFixed(0)} cents of cash came in for each $1 of profit. The rest was tied up in things like receivables and inventory.`},
+ {n:"Free cash flow",f:"Operating cash flow − Capital expenditures",ys:3,g:"Free cash flow",fn:(E,i)=>{const a=gv(E,"cash","cfo",i),b=gv(E,"cash","capex",i);return a!=null&&b!=null?{v:a+b,w:`${fm(a)} − ${fm(Math.abs(b))}`}:null},fmt:"m",m:v=>`After paying for equipment and buildings, ${v>=0?"about $"+fm(v)+"M of cash was left":"the business burned $"+fm(Math.abs(v))+"M"}.`},
+ {n:"Payouts vs. free cash flow",f:"(Buybacks + Dividends) ÷ Free cash flow",ys:3,g:"Share repurchase (buyback)",fn:(E,i)=>{const a=gv(E,"cash","cfo",i),b=gv(E,"cash","capex",i),bb=gv(E,"cash","buyback",i),dv=gv(E,"cash","div",i);if(a==null||b==null||bb==null||dv==null||a+b<=0)return null;const p=-(bb+dv);return{v:p/(a+b),w:`(${fm(Math.abs(bb))} + ${fm(Math.abs(dv))}) ÷ ${fm(a+b)}`}},fmt:"p",m:v=>`The company returned ${(v*100).toFixed(0)}% of its free cash flow to shareholders through buybacks and dividends.`}
+];
+function fmtR(v,t){return t==="p"?(v*100).toFixed(1)+"%":t==="x"?v.toFixed(2)+"×":"$"+fm(v)+"M"}
+function renderRatios(E){
+  const out=RT.map(r=>{
+    const vals=[];for(let i=0;i<r.ys;i++){const x=r.fn(E,i);if(x)vals.push({i,...x})}
+    if(!vals.length)return"";
+    const a=vals[0],b=vals[1];const lab=i=>(E.cols||[])[i]||"";
+    return`<div class="rcard"><span class="rn">${esc(r.n)}</span><span class="rf">${esc(r.f)}</span><span class="rv">${fmtR(a.v,r.fmt)}</span><span class="rp">${esc(lab(a.i))}: ${esc(a.w)}</span>`
+     +(b?`<span class="rp">${esc(lab(b.i))}: ${fmtR(b.v,r.fmt)}</span>`:"")
+     +`<p>${esc(r.m(a.v))}</p><button type="button" class="gl" data-gl="${esc(r.g)}" style="font:inherit;font-size:13px;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;justify-self:start">See it in the glossary</button></div>`;
+  }).join("");
+  document.getElementById("ratios").innerHTML=out||'<p class="sub">Not enough lines to calculate ratios for this company.</p>';
+}
+document.getElementById("ratios").addEventListener("click",e=>{const g=e.target.closest("[data-gl]");if(g)openGloss(g.dataset.gl)});
+
+function renderSpQuiz(E){
+  document.getElementById("spquiz").innerHTML=(E.quiz||[]).map((q,i)=>`<div class="lesson quiz" data-i="${i}"><div class="step">QUESTION ${i+1} OF ${E.quiz.length}</div><p><b>${esc(q.q)}</b></p>${q.o.map((o,j)=>`<button class="opt" type="button" data-j="${j}">${esc(o)}</button>`).join("")}<div class="fb" aria-live="polite"></div></div>`).join("");
+  document.getElementById("spsay").innerHTML=(E.say||[]).map(s=>`<div class="say">${esc(s)}</div>`).join("");
+}
+document.getElementById("spquiz").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;const E=spE();const box=b.closest(".quiz");const q=E.quiz[+box.dataset.i];const j=+b.dataset.j;
+  box.querySelectorAll(".opt").forEach(x=>x.classList.remove("right","wrong"));
+  b.classList.add(j===q.a?"right":"wrong");
+  box.querySelector(".fb").textContent=j===q.a?"Correct. "+q.why:"Not quite. "+q.why;
+});
+
+/* ---------- Walkthrough: follow the statement step by step ---------- */
+let wkI=0;
+const SCOL=["--s1","--s2","--s3","--s4"];
+function wf(items){
+  /* horizontal waterfall. item: {l, v, t:"total"|"delta"} */
+  items=items.filter(x=>x&&x.v!=null&&!isNaN(x.v));if(!items.length)return"";
+  let run=0;const bars=items.map(it=>{let a,b;if(it.t==="total"){a=0;b=it.v;run=it.v}else{a=run;b=run+it.v;run=b}return{...it,a,b}});
+  const mn=Math.min(0,...bars.map(b=>Math.min(b.a,b.b))),mx=Math.max(0,...bars.map(b=>Math.max(b.a,b.b)));
+  const X0=130,Wd=214,RH=30,Wt=410,Ht=bars.length*RH+6,sc=v=>X0+(v-mn)/((mx-mn)||1)*Wd;
+  const dim=bars.some(b=>b.hl)&&bars.some(b=>!b.hl);
+  let g=`<line x1="${sc(0)}" x2="${sc(0)}" y1="0" y2="${Ht}" stroke="var(--line)"/>`;
+  bars.forEach((b,i)=>{
+    const y=i*RH+4,x1=Math.min(sc(b.a),sc(b.b)),w=Math.max(2,Math.abs(sc(b.b)-sc(b.a)));
+    const col=b.t==="total"?"var(--s1)":(b.v<0?"var(--s2)":"var(--s3)");
+    const lab=b.t==="total"?fm(b.v):(b.v<0?"−":"+")+fm(Math.abs(b.v));
+    const right=x1+w+6<Wt-56;
+    g+=`<g opacity="${dim&&!b.hl?.5:1}"><text x="${X0-8}" y="${y+16}" text-anchor="end" font-size="12" fill="var(--ink)" style="font-family:var(--font-body)">${esc(b.l)}</text><rect x="${x1}" y="${y+3}" width="${w}" height="${RH-12}" rx="2" fill="${col}"/><text x="${right?x1+w+6:x1-6}" y="${y+16}" text-anchor="${right?"start":"end"}" font-size="12" fill="var(--ink)">${lab}</text></g>`;
+  });
+  return`<svg viewBox="0 0 ${Wt} ${Ht}" style="width:100%;height:auto" role="img" aria-label="Waterfall chart: ${esc(items.map(i=>i.l+" "+fm(i.v)).join(", "))}">${g}</svg>`;
+}
+function stackVis(segs,title){
+  segs=segs.filter(s=>s&&s.v>0);if(!segs.length)return"";
+  segs.sort((a,b)=>b.v-a.v);const top=segs.slice(0,4),rest=segs.slice(4).reduce((a,s)=>a+s.v,0);
+  if(rest>0)top.push({l:"Everything else",v:rest,o:1});
+  const tot=top.reduce((a,s)=>a+s.v,0);
+  const cols=top.map((s,i)=>s.o?"var(--muted)":`var(${SCOL[i%4]})`);
+  return`<div class="stk" role="img" aria-label="${esc(title)}">`+top.map((s,i)=>`<span style="flex:${s.v};background:${cols[i]}" title="${esc(s.l)}"></span>`).join("")+`</div>`
+   +`<table class="stkt">`+top.map((s,i)=>`<tr><td><span class="sw" style="background:${cols[i]}"></span>${esc(s.l)}</td><td>${fm(s.v)}</td><td>${(s.v/tot*100).toFixed(0)}%</td></tr>`).join("")+`</table>`;
+}
+function wkSteps(E){
+  const g=(st,k,i=0)=>gv(E,st,k,i);
+  const un=/billion/i.test(E.units)?" billion":/thousand/i.test(E.units)?" thousand":/million/i.test(E.units)?" million":"";
+  const $=v=>"$"+fm(Math.abs(v))+un,pc=x=>(x*100).toFixed(1)+"%";
+  const co=E.company,c0=(E.cols||[])[0],bd=(E.balCols||[])[0];
+  const S=[],I="Income statement",B="Balance sheet",C="Cash flow";
+  const rev=g("income","rev"),cogs=g("income","cogs"),gp0=g("income","gp"),opinc=g("income","opinc"),ebt=g("income","ebt"),ni=g("income","ni"),tax=g("income","tax");
+  const rd=g("income","rd"),sga=g("income","sga"),opx=g("income","opex"),tot=g("income","tototh");
+  const gp=gp0!=null?gp0:(rev!=null&&cogs!=null?rev-cogs:null);
+  const opex=opx!=null?opx:((rd!=null||sga!=null)?(rd||0)+(sga||0):null);
+  /* income */
+  if(rev!=null){const r1=g("income","rev",1);
+    const items=(E.cols||[]).map((c,i)=>({l:c,v:g("income","rev",i),t:"total",hl:i===0})).filter(x=>x.v!=null).reverse();
+    S.push({grp:I,st:"income",t:"Start at the top: revenue",hl:["rev"],
+     body:[`Every income statement starts with revenue: the money ${co} earned from selling its products and services during the period. In ${c0} that was ${$(rev)}.`+(r1?` A year earlier it was ${$(r1)}, so sales ${rev>=r1?"grew":"shrank"} ${pc(Math.abs(rev/r1-1))}.`:"")],
+     eq:r1?[`Growth = (this year ÷ last year) − 1`,`(${fm(rev)} ÷ ${fm(r1)}) − 1 = ${pc(rev/r1-1)}`]:[],vis:wf(items),terms:["Revenue","Year-over-year (YoY)"]})}
+  if(rev!=null&&cogs!=null&&gp!=null)S.push({grp:I,st:"income",t:"Subtract the direct costs: gross profit",hl:["cogs","gp"],
+     body:[`Making and delivering the product costs money. That is cost of revenue (${$(cogs)}). Revenue minus those direct costs is gross profit: ${$(gp)}.`,`Gross margin is gross profit divided by revenue, which here is ${pc(gp/rev)}. In other words, of every $1 of sales, about $${(gp/rev).toFixed(2)} is left to pay for everything else.`],
+     eq:[`Gross profit = Revenue − Cost of revenue`,`${fm(rev)} − ${fm(cogs)} = ${fm(gp)}`,`Gross margin = ${fm(gp)} ÷ ${fm(rev)} = ${pc(gp/rev)}`],
+     vis:wf([{l:"Revenue",v:rev,t:"total"},{l:"Cost of revenue",v:-cogs,t:"delta"},{l:"Gross profit",v:gp,t:"total",hl:1}]),terms:["Cost of revenue (COGS)","Gross profit","Gross margin"]});
+  if(gp!=null&&opinc!=null&&opex!=null){
+    const items=[{l:"Gross profit",v:gp,t:"total"}];
+    if(rd!=null&&sga!=null){items.push({l:"R&D",v:-rd,t:"delta"},{l:"Sales and admin",v:-sga,t:"delta"})}else items.push({l:"Operating expenses",v:-opex,t:"delta"});
+    items.push({l:"Operating income",v:opinc,t:"total",hl:1});
+    S.push({grp:I,st:"income",t:"Pay to run the business: operating income",hl:["rd","sga","opex","opinc"],
+     body:[`Next come the costs of running the company beyond the product itself`+(rd!=null?`, such as research and development (${$(rd)})`:"")+(sga!=null?` and selling, general and administrative costs (${$(sga)})`:"")+`. What remains, ${$(opinc)}, is operating income: the profit from the core business, before interest and taxes.`,`Operating margin is ${pc(opinc/rev)} of revenue.`],
+     eq:[`Operating income = Gross profit − Operating expenses`,`${fm(gp)} − ${fm(opex)} = ${fm(opinc)}`],vis:wf(items),terms:["Operating expenses","Operating income","Operating margin"]})}
+  if(opinc!=null&&ebt!=null&&ni!=null&&tax!=null){
+    const oth=tot!=null?tot:ebt-opinc;
+    S.push({grp:I,st:"income",t:"Add outside items, then taxes",hl:["intinc","intexp","othinc","tototh","ebt","tax"],
+     body:[`Below operating income sit items outside the main business: interest earned on cash, interest paid on debt and gains or losses on investments. Here they ${oth>=0?"added":"subtracted"} ${$(oth)}, which brings pre-tax income to ${$(ebt)}.`,`Then taxes of ${$(tax)} are subtracted, an effective tax rate of ${pc(tax/ebt)}.`],
+     eq:[`Pre-tax income = Operating income + Other income`,`${fm(opinc)} ${oth<0?"−":"+"} ${fm(Math.abs(oth))} = ${fm(ebt)}`,`Net income = Pre-tax income − Taxes`,`${fm(ebt)} − ${fm(tax)} = ${fm(ni)}`],
+     vis:wf([{l:"Operating income",v:opinc,t:"total"},{l:"Other income, net",v:oth,t:"delta"},{l:"Pre-tax income",v:ebt,t:"total"},{l:"Income tax",v:-tax,t:"delta"},{l:"Net income",v:ni,t:"total",hl:1}]),terms:["Income before income tax","Effective tax rate","Other income, net"]})}
+  if(rev!=null&&ni!=null){
+    const eps=g("income","eps"),sh=g("income","shs");
+    const items=[{l:"Revenue",v:rev,t:"total"}];
+    if(cogs!=null)items.push({l:"Cost of revenue",v:-cogs,t:"delta"});
+    if(opex!=null)items.push({l:"Operating expenses",v:-opex,t:"delta"});
+    if(opinc!=null&&ebt!=null)items.push({l:"Other income, net",v:ebt-opinc,t:"delta"});
+    if(tax!=null)items.push({l:"Income tax",v:-tax,t:"delta"});
+    items.push({l:"Net income",v:ni,t:"total",hl:1});
+    S.push({grp:I,st:"income",t:"The bottom line: net income and earnings per share",hl:["ni","eps","shs"],
+     body:[`Net income is what is left after every cost and tax: ${$(ni)}. As a share of revenue that is a net margin of ${pc(ni/rev)}.`+(eps!=null&&sh?` Divide it by the average number of shares (${fm(sh)} million) and you get earnings per share, $${eps.toFixed(2)}.`:""),`This is the whole income statement in one picture: start with sales and subtract until you reach profit.`],
+     eq:[`Net margin = Net income ÷ Revenue`,`${fm(ni)} ÷ ${fm(rev)} = ${pc(ni/rev)}`].concat(eps!=null&&sh?[`EPS = Net income ÷ Diluted shares`,`${fm(ni)} ÷ ${fm(sh)} ≈ $${(ni/sh).toFixed(2)} (reported: $${eps.toFixed(2)})`]:[]),
+     vis:wf(items),terms:["Net income","Net margin","Earnings per share (EPS)","Diluted shares"]})}
+  /* balance */
+  const ca=g("balance","ca"),cl=g("balance","cl"),ta=g("balance","ta"),tl=g("balance","tl"),eq=g("balance","eq");
+  if(ca!=null){
+    const parts=[["cash","Cash"],["mktsec","Marketable securities"],["ar","Receivables"],["inv","Inventories"],["prepaid","Prepaid and other"]];
+    const segs=parts.map(([k,l])=>({l,v:g("balance",k)})).filter(s=>s.v!=null);const sum=segs.reduce((a,s)=>a+s.v,0);if(ca-sum>0.5)segs.push({l:"Other current assets",v:ca-sum});
+    S.push({grp:B,st:"balance",t:"Photo day: what it can turn into cash soon",hl:["cash","mktsec","ar","inv","prepaid","ca"],
+     body:[`The balance sheet is a photo of ${co} on one day, ${bd}, instead of a stretch of time. It starts with current assets: things it expects to turn into cash within a year. They total ${$(ca)}.`,`Receivables are money customers still owe. Inventories are products waiting to be sold. Both tie up cash until they turn into sales and payments.`],
+     eq:[`Current assets = Cash + Securities + Receivables + Inventories + Prepaid`,`Total: ${fm(ca)}`],vis:stackVis(segs,"What current assets are made of"),terms:["Current assets","Accounts receivable","Inventories"]})}
+  if(ta!=null){
+    const parts=[["ppe","Property and equipment"],["lease","Lease assets"],["gw","Goodwill"],["intang","Intangibles"],["dta","Deferred tax assets"],["nmeq","Private investments"],["othassets","Other assets"]];
+    const segs=[{l:"Current assets",v:ca}].concat(parts.map(([k,l])=>({l,v:g("balance",k)}))).filter(s=>s.v!=null);const sum=segs.reduce((a,s)=>a+s.v,0);if(ta-sum>0.5)segs.push({l:"Other long-term assets",v:ta-sum});
+    const gw=g("balance","gw"),gw1=g("balance","gw",1);
+    S.push({grp:B,st:"balance",t:"Add the long-term things it owns: total assets",hl:["ppe","lease","gw","intang","dta","nmeq","othassets","ta"],
+     body:[`Below current assets come longer-lived assets such as buildings, equipment, patents and investments. Add everything up and total assets are ${$(ta)}.`].concat(gw!=null&&gw1!=null&&gw1>0&&gw/gw1>1.2?[`Goodwill went from ${$(gw1)} to ${$(gw)}. Goodwill is the extra price paid when buying another company, so it usually grows after acquisitions.`]:[]),
+     eq:[`Total assets = Current assets + Long-term assets`,`Total: ${fm(ta)}`],vis:stackVis(segs,"What total assets are made of"),terms:["Total assets","Goodwill","Property, plant and equipment (PP&E)"]})}
+  if(tl!=null){
+    const parts=[["ap","Accounts payable"],["accrued","Accrued costs"],["std","Short-term debt"],["ltd","Long-term debt"],["ltlease","Lease obligations"],["othltl","Other long-term"]];
+    const segs=parts.map(([k,l])=>({l,v:g("balance",k)})).filter(s=>s.v!=null);const sum=segs.reduce((a,s)=>a+s.v,0);if(tl-sum>0.5)segs.push({l:"Other liabilities",v:tl-sum});
+    const eqv=[];if(ca!=null&&cl!=null)eqv.push(`Current ratio = Current assets ÷ Current liabilities`,`${fm(ca)} ÷ ${fm(cl)} = ${(ca/cl).toFixed(2)}×`);
+    S.push({grp:B,st:"balance",t:"Now what it owes: liabilities",hl:["ap","accrued","std","cl","ltd","ltlease","othltl","tl"],
+     body:[`Liabilities are everything the company owes: ${$(tl)} in total. Bills due within a year are current liabilities`+(cl!=null?` (${$(cl)})`:"")+`; the rest is longer-term debt and obligations.`].concat(ca!=null&&cl!=null?[`Comparing current assets with current liabilities shows whether near-term bills can be paid. Here the current ratio is ${(ca/cl).toFixed(2)}, so short-term assets cover short-term bills ${(ca/cl).toFixed(2)} times.`]:[]),
+     eq:eqv,vis:stackVis(segs,"What liabilities are made of"),terms:["Liabilities","Current liabilities","Current ratio"]})}
+  if(ta!=null&&tl!=null&&eq!=null){
+    const re=g("balance","re"),re1=g("balance","re",1);
+    S.push({grp:B,st:"balance",t:"The balance: assets = liabilities + equity",hl:["apic","aoci","re","eq","tle","tl","ta"],
+     body:[`Whatever the company owns was paid for by lenders (liabilities) or by owners (shareholders' equity). Equity is ${$(eq)}. Add it to liabilities and you get ${$(tl+eq)}, exactly total assets. That is why it is called a balance sheet.`].concat(re!=null&&re1!=null?[`Retained earnings, the profit the company has kept over its life, went from ${$(re1)} to ${$(re)}.`]:[]),
+     eq:[`Assets = Liabilities + Equity`,`${fm(ta)} = ${fm(tl)} + ${fm(eq)}`],
+     vis:`<div class="sub" style="margin:0 0 4px;font-size:12px">What it owns</div><div class="stk"><span style="flex:1;background:var(--s1)"></span></div><div class="sub" style="margin:10px 0 4px;font-size:12px">How it is paid for</div><div class="stk"><span style="flex:${tl};background:var(--s2)"></span><span style="flex:${eq};background:var(--s3)"></span></div><table class="stkt"><tr><td><span class="sw" style="background:var(--s1)"></span>Total assets</td><td>${fm(ta)}</td><td></td></tr><tr><td><span class="sw" style="background:var(--s2)"></span>Liabilities (lenders)</td><td>${fm(tl)}</td><td>${(tl/ta*100).toFixed(0)}%</td></tr><tr><td><span class="sw" style="background:var(--s3)"></span>Equity (owners)</td><td>${fm(eq)}</td><td>${(eq/ta*100).toFixed(0)}%</td></tr></table>`,
+     terms:["Accounting equation","Shareholders' equity","Retained earnings"]})}
+  /* cash flow */
+  const cfo=g("cash","cfo"),cfi=g("cash","cfi"),cff=g("cash","cff"),capex=g("cash","capex"),cni=g("cash","ni"),sbc=g("cash","sbc"),da=g("cash","da"),bb=g("cash","buyback"),dv=g("cash","div");
+  if(cfo!=null&&cni!=null){
+    const nc=(sbc||0)+(da||0),wc=cfo-cni-nc;
+    S.push({grp:C,st:"cash",t:"Turn profit into cash: operating cash flow",hl:["ni","sbc","da","cfo"],
+     body:[`The cash flow statement tracks real cash. It starts with net income (${$(cni)}) and adjusts it. Costs that did not use cash, such as depreciation and stock pay, are added back. Changes in receivables, inventory and bills move cash too.`,`The result, operating cash flow, is ${$(cfo)}. Divided by net income it is ${(cfo/cni).toFixed(2)}×, so ${cfo>=cni?"profit was backed by cash":"some profit had not arrived as cash yet"}.`],
+     eq:[`Operating cash flow = Net income + Non-cash costs ± Working capital changes`,`${fm(cni)} ${nc?"+ "+fm(nc):""} ${wc<0?"−":"+"} ${fm(Math.abs(wc))} = ${fm(cfo)}`],
+     vis:wf([{l:"Net income",v:cni,t:"total"}].concat(nc?[{l:"Non-cash costs",v:nc,t:"delta"}]:[],[{l:"Other adjustments",v:wc,t:"delta"},{l:"Operating cash flow",v:cfo,t:"total",hl:1}])),terms:["Cash flow statement","Operating cash flow","Depreciation and amortization","Stock-based compensation"]})}
+  if(cfo!=null&&capex!=null){
+    const fcf=cfo+capex;
+    S.push({grp:C,st:"cash",t:"Spend on the future: investing and free cash flow",hl:["capex","cfi"],
+     body:[`Investing activities show cash spent on long-lived things. The biggest routine item is capital expenditures (capex), the cash spent on equipment and buildings: ${$(capex)}.`,`Operating cash flow minus capex is free cash flow, the cash left over: ${$(fcf)}.`+(cfi!=null?` Total investing cash flow, including purchases of investments and acquisitions, was ${cfi<0?"an outflow of ":""}${$(cfi)}.`:"")],
+     eq:[`Free cash flow = Operating cash flow − Capex`,`${fm(cfo)} − ${fm(Math.abs(capex))} = ${fm(fcf)}`],
+     vis:wf([{l:"Operating cash flow",v:cfo,t:"total"},{l:"Capital spending",v:capex,t:"delta"},{l:"Free cash flow",v:fcf,t:"total",hl:1}]),terms:["Capital expenditures (capex)","Free cash flow","Investing activities"]})}
+  if(cff!=null&&(bb!=null||dv!=null)){
+    const oth=cff-(bb||0)-(dv||0);
+    S.push({grp:C,st:"cash",t:"Pay the owners and lenders: financing",hl:["buyback","div","cff"],
+     body:[`Financing activities show cash moving between the company and its owners and lenders. `+(bb!=null?`It spent ${$(bb)} buying back its own shares. `:"")+(dv!=null?`It paid ${$(dv)} in dividends. `:"")+`Net financing cash flow was ${cff<0?"an outflow of ":""}${$(cff)}.`,`Buybacks shrink the number of shares, so each remaining share owns a bigger slice of profit.`],
+     eq:[`Financing cash flow = Buybacks + Dividends + Other financing`,`${fm(bb||0)} + ${fm(dv||0)} + ${fm(oth)} = ${fm(cff)}`],
+     vis:wf([bb!=null?{l:"Share buybacks",v:bb,t:"delta"}:null,dv!=null?{l:"Dividends",v:dv,t:"delta"}:null,Math.abs(oth)>0.5?{l:"Other financing",v:oth,t:"delta"}:null,{l:"Net financing",v:cff,t:"total",hl:1}].filter(Boolean)),terms:["Share repurchase (buyback)","Dividend","Financing activities"]})}
+  const c1=g("balance","cash",1),c0v=g("balance","cash");
+  if(cfo!=null&&cfi!=null&&cff!=null&&c1!=null&&c0v!=null){
+    const fx=c0v-(c1+cfo+cfi+cff);
+    S.push({grp:C,st:"cash",t:"Close the loop: cash ties back to the balance sheet",hl:["dcash"],
+     body:[`Add the three kinds of cash flow together and you get the change in cash. Start with last year's cash from the balance sheet (${$(c1)}), add the change, and you land on this year's balance sheet cash, ${$(c0v)}.`,`This is how the three statements connect: net income starts the cash flow statement, and the cash flow statement ends in the balance sheet.`],
+     eq:[`Ending cash = Beginning cash + Operating + Investing + Financing`,`${fm(c1)} + ${fm(cfo)} ${cfi<0?"−":"+"} ${fm(Math.abs(cfi))} ${cff<0?"−":"+"} ${fm(Math.abs(cff))} ${Math.abs(fx)>0.5?(fx<0?"−":"+")+" "+fm(Math.abs(fx))+" (other)":""} = ${fm(c0v)}`],
+     vis:wf([{l:"Cash a year ago",v:c1,t:"total"},{l:"Operating",v:cfo,t:"delta"},{l:"Investing",v:cfi,t:"delta"},{l:"Financing",v:cff,t:"delta"}].concat(Math.abs(fx)>0.5?[{l:"Other",v:fx,t:"delta"}]:[],[{l:"Cash now",v:c0v,t:"total",hl:1}])),terms:["Change in cash","Cash and cash equivalents"]})}
+  return S;
+}
+const PTITLE={income:"CONSOLIDATED STATEMENTS OF INCOME",balance:"CONSOLIDATED BALANCE SHEETS",cash:"CONSOLIDATED STATEMENTS OF CASH FLOWS"};
+function paperHtml(E,st,hl,n){
+  const cols=st==="balance"?(E.balCols||E.cols):E.cols;let first=true;
+  let h=`<div class="ph"><b>${esc(E.company.toUpperCase())}</b><br>${esc(PTITLE[st])}<br><span>(${esc(E.units)})</span></div><table><tr><th></th>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>`;
+  for(const r of E[st]){
+    const on=hl.includes(r.k);
+    h+=`<tr class="${on?"hl":(hl.length?"dim":"")}${r.sub?" sb":""}"${on&&first?' id="wkfirst"':""}><td>${esc(r.l)}${on&&first?`<i class="stepn">Step ${n}</i>`:""}</td>${cols.map((c,i)=>`<td class="num">${r.dec?(r.v[i]==null?"":Number(r.v[i]).toFixed(r.dec)):fm(r.v[i])}</td>`).join("")}</tr>`;
+    if(on)first=false;
+  }
+  return h+`</table><div class="pf">Recreated from the filing's numbers. <a href="${esc(E.url)}" target="_blank" rel="noopener">Open the original on SEC.gov</a></div>`;
+}
+function renderWalk(E){
+  const box=document.getElementById("wkbox");if(!E){box.innerHTML="";return}
+  const S=wkSteps(E);if(!S.length){box.innerHTML='<p class="sub">Not enough lines to build a walkthrough for this company.</p>';return}
+  wkI=Math.max(0,Math.min(wkI,S.length-1));const s=S[wkI];
+  const grps=[...new Set(S.map(x=>x.grp))];
+  const chips=grps.map(gname=>`<span class="wkg"><span class="wkgl">${esc(gname)}</span>${S.map((x,i)=>x.grp===gname?`<button type="button" class="n" data-w="${i}" aria-label="Step ${i+1}: ${esc(x.t)}" ${i===wkI?'aria-current="step"':""}>${i+1}</button>`:"").join("")}</span>`).join("");
+  box.innerHTML=`<div class="wkbar">${chips}</div>`
+   +`<div class="wk"><div><div class="wktag">${esc(s.grp)} · step ${wkI+1} of ${S.length}</div><div class="paper" id="wkpaper">${paperHtml(E,s.st,s.hl,wkI+1)}</div></div>`
+   +`<div class="wkx"><h3>${esc(s.t)}</h3>${s.body.map(p=>`<p>${esc(p)}</p>`).join("")}`
+   +(s.eq.length?`<div class="eqbox">${s.eq.map((l,j)=>`<div class="${j%2?"v":"f"}">${esc(l)}</div>`).join("")}</div>`:"")
+   +`<div class="wkv">${s.vis}</div>`
+   +`<div class="wkt"><span class="lbl">Terms in this step</span>${s.terms.map(t=>`<button type="button" class="chip" data-gl="${esc(t)}">${esc(t)}</button>`).join("")}</div>`
+   +`<div class="wknav"><button type="button" class="act alt" data-wn="-1" ${wkI===0?"disabled":""}>◀ Back</button><button type="button" class="act" data-wn="1" ${wkI===S.length-1?"disabled":""}>${wkI===S.length-1?"Done":"Next ▶"}</button></div></div></div>`;
+  const p=document.getElementById("wkpaper"),f1=document.getElementById("wkfirst");if(p&&f1)p.scrollTop=Math.max(0,f1.getBoundingClientRect().top-p.getBoundingClientRect().top+p.scrollTop-70);
+}
+document.getElementById("wkbox").addEventListener("click",e=>{
+  const g=e.target.closest("[data-gl]");if(g){openGloss(g.dataset.gl);return}
+  const n=e.target.closest("[data-w]");if(n){wkI=+n.dataset.w;renderWalk(spE());return}
+  const m=e.target.closest("[data-wn]");if(m){wkI+=+m.dataset.wn;renderWalk(spE());const t=document.getElementById("spwalk");if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:"start"})}
+});
+
+/* ---------- Live paper account: updates itself with every new daily close ---------- */
+const LK="mw-live1",LSTART=10000;
+let L=null,liveDb=null,lsaving=Promise.resolve();
+const lday=i=>DATA.days[i];
+function lfresh(){const d=lday(DATA.days.length-1);return{v:1,start:d.date,cash:LSTART,units:{sp:0,dj:0,nq:0},log:[],eq:[{d:d.date,e:LSTART,b:LSTART}]}}
+function lvalid(s){return !!(s&&s.v===1&&s.start&&s.units&&typeof s.cash==="number"&&Array.isArray(s.eq)&&s.eq.length&&s.eq[s.eq.length-1].d&&Array.isArray(s.log))}
+const lequity=i=>L.cash+Object.keys(L.units).reduce((a,k)=>a+L.units[k]*lday(i)[k],0);
+const llabel=d=>{const r=DATA.days.find(x=>x.date===d);return r?r.label:d};
+function lcatch(){
+  const days=DATA.days,lastD=L.eq[L.eq.length-1].d;let li=-1;days.forEach((d,i)=>{if(d.date<=lastD)li=i});let si=days.findIndex(d=>d.date>=L.start);if(si<0)si=0;
+  let ch=false;
+  for(let i=li+1;i<days.length;i++){
+    const before=L.eq[L.eq.length-1].e,e=lequity(i);
+    L.eq.push({d:days[i].date,e,b:LSTART*days[i].sp/days[si].sp});
+    L.log.push(`${days[i].label}: account ${e>=before?"gained":"lost"} ${usd(Math.abs(e-before))}`);ch=true;
+  }
+  if(L.log.length>40)L.log=L.log.slice(-40);
+  return ch;
+}
+function lsave(){
+  try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){}
+  if(liveDb){const snap=JSON.parse(JSON.stringify(L));lsaving=lsaving.then(()=>liveDb.set(snap)).catch(()=>{})}
+}
+function initLive(){
+  let s=null;try{s=JSON.parse(localStorage.getItem(LK)||"null")}catch(e){}
+  if(s&&!lvalid(s)){try{localStorage.setItem(LK+"-bak",JSON.stringify(s))}catch(e){}}
+  L=lvalid(s)?s:lfresh();
+  if(lcatch()||!s)lsave();
+}
+function lmsg(t,bad){const e=document.getElementById("lmsg");e.textContent=t;e.style.cssText="margin-top:10px;font-size:14px;padding:8px 10px;border-radius:6px;border:1px solid "+(bad?"var(--down)":"var(--up)")+";background:var(--bg)"}
+function renderLive(){
+  if(!L)initLive();
+  const li=DATA.days.length-1,n=L.eq.length,cur=L.eq[n-1],prev=n>1?L.eq[n-2]:null;
+  const pl=cur.e-LSTART,day=prev?cur.e-prev.e:0,gap=cur.e-cur.b;
+  document.getElementById("lsub").innerHTML=`Your pretend account follows the real market on its own. It started with $10,000 at the ${esc(llabel(L.start))} close and updates every time a new daily close arrives. Your cash and holdings carry over from day to day and only change when you trade or press Start over. You can buy or sell index funds at the latest close (${esc(lday(li).label)}). No real money, fees, taxes or dividends, and not advice.`;
+  document.getElementById("ltiles").innerHTML=
+   `<div class="tile"><div class="n">Account value</div><div class="v">${usd(cur.e)}</div><div class="d ${pl>=0?"up":"down"}">${pl>=0?"▲":"▼"} ${sg(pl/LSTART*100)} since ${esc(llabel(L.start))}</div></div>`+
+   `<div class="tile"><div class="n">Latest day (${esc(llabel(cur.d))})</div><div class="v ${day>=0?"up":"down"}">${prev?(day>=0?"+":"−")+usd(Math.abs(day)):"–"}</div><div class="w">${prev?"Change since the previous close":"The first change appears after the next market day"}</div></div>`+
+   `<div class="tile"><div class="n">Cash</div><div class="v">${usd(L.cash)}</div><div class="w">Ready to invest</div></div>`+
+   `<div class="tile"><div class="n">Versus S&amp;P 500 buy-and-hold</div><div class="v">${usd(cur.b)}</div><div class="d ${gap>=0?"up":"down"}">${gap>=0?"▲":"▼"} you are ${gap>=0?"ahead":"behind"} by ${usd(Math.abs(gap))}</div></div>`;
+  document.getElementById("ltbl").innerHTML="<tr><th>Fund</th><th>Close</th><th>Today</th><th>You hold</th></tr>"+KEYS.map(k=>{
+    const p=lday(li)[k.k],c=li>0?pct(lday(li-1)[k.k],p):null;
+    return `<tr><td>${esc(k.name)}</td><td>${f(p)}</td><td class="${c==null?"":c>=0?"up":"down"}">${c==null?"–":sg(c)}</td><td>${usd(L.units[k.k]*p)}</td></tr>`}).join("");
+  const sel=document.getElementById("linst");if(!sel.options.length)sel.innerHTML=KEYS.map(k=>`<option value="${k.k}">${esc(k.name)}</option>`).join("");
+  document.getElementById("llog").textContent=L.log.length?"Latest: "+L.log[L.log.length-1]:"No trades or market days yet.";
+  document.getElementById("lasof").textContent=`Updated through the ${lday(li).label} close · ${n} day${n>1?"s":""} tracked`;
+  const dl=lday(li),L0=DATA.latest,e=L0&&L0.env,m=KEYS.map(k=>{const c=li>0?pct(lday(li-1)[k.k],dl[k.k]):null;return `${esc(k.name)} <b class="${c==null?"":c>=0?"up":"down"}">${c==null?"–":sg(c)}</b>`}).join(" · ");
+  document.getElementById("ltoday").innerHTML=`<span><b>Today's market (${esc(dl.label)} close).</b> ${m}<br>${esc(dl.why)}${e?` <span class="pill ${esc(e.label.toLowerCase())}">${esc(e.label)}</span>`:""}<br><span class="src" style="margin:0">Your account updates after each trading day's recap, around 5:30 PM ET. See the Today tab for the full story.</span></span>`;
+  drawLive();
+}
+function drawLive(){
+  const svg=document.getElementById("lsvg"),W2=640,H2=200,m={l:60,r:16,t:12,b:26};
+  const A=L.eq.map(x=>x.e),B=L.eq.map(x=>x.b),all=[...A,...B,LSTART];let lo=Math.min(...all),hi=Math.max(...all);const pad=Math.max((hi-lo)*.2,50);lo-=pad;hi+=pad;
+  const N=Math.max(2,A.length),x=i=>m.l+i*(W2-m.l-m.r)/(N-1),y=v=>m.t+(hi-v)*(H2-m.t-m.b)/(hi-lo);
+  svg.setAttribute("viewBox",`0 0 ${W2} ${H2}`);svg.style.width="100%";
+  let g="";
+  for(let t=0;t<=3;t++){const v=lo+(hi-lo)*t/3;g+=`<line x1="${m.l}" x2="${W2-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">$${Math.round(v).toLocaleString("en-US")}</text>`}
+  const step=Math.max(1,Math.ceil(A.length/8));
+  L.eq.forEach((p,i)=>{if(i%step===0||i===A.length-1)g+=`<text x="${x(i)}" y="${H2-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(llabel(p.d))}</text>`});
+  g+=`<line x1="${m.l}" x2="${W2-m.r}" y1="${y(LSTART)}" y2="${y(LSTART)}" stroke="var(--muted)" stroke-dasharray="2 4"/>`;
+  const line=(arr,col,dash)=>(arr.length>1?`<polyline fill="none" stroke="${col}" stroke-width="2" ${dash?'stroke-dasharray="6 4"':""} points="${arr.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`:"")+`<circle cx="${x(arr.length-1)}" cy="${y(arr[arr.length-1])}" r="4" fill="${col}" stroke="var(--surface)" stroke-width="2"/>`;
+  g+=line(B,"var(--muted)",true)+line(A,"var(--accent)",false);
+  svg.innerHTML=g;
+}
+function ltrade(side){
+  if(!DATA||!L)return;
+  const li=DATA.days.length-1,k=document.getElementById("linst").value,p=lday(li)[k],name=KEYS.find(x=>x.k===k).name;
+  const raw=parseFloat(String(document.getElementById("lamt").value).replace(/[$,]/g,""));
+  if(!(raw>0)){lmsg("Enter an amount above $0.",true);return}
+  const amt=Math.round(raw*100)/100;
+  if(side==="buy"){if(amt>L.cash+0.005){lmsg(`You only have ${usd(L.cash)} in cash.`,true);return}
+    L.cash-=amt;L.units[k]+=amt/p;L.log.push(`${lday(li).label}: bought ${usd(amt)} of ${name}`);lmsg(`Bought ${usd(amt)} of ${name} at the ${lday(li).label} close.`)}
+  else{const have=L.units[k]*p;if(amt>have+0.005){lmsg(`You hold only ${usd(have)} of ${name}.`,true);return}
+    L.cash+=amt;L.units[k]=Math.max(0,L.units[k]-amt/p);L.log.push(`${lday(li).label}: sold ${usd(amt)} of ${name}`);lmsg(`Sold ${usd(amt)} of ${name} at the ${lday(li).label} close.`)}
+  L.eq[L.eq.length-1].e=lequity(li);L.ts=Date.now();lsave();const m=document.getElementById("lmsg").textContent;renderLive();lmsg(m);
+}
+function lsafe(fn){return()=>{try{if(!DATA){lmsg("Market data is still loading. Try again in a moment.",true);return}if(!L)initLive();fn()}catch(e){lmsg("Something went wrong: "+(e&&e.message||e),true)}}}
+document.getElementById("lbuy").addEventListener("click",lsafe(()=>ltrade("buy")));
+document.getElementById("lsell").addEventListener("click",lsafe(()=>ltrade("sell")));
+document.getElementById("lreset").addEventListener("click",lsafe(()=>{L=lfresh();L.ts=Date.now();lsave();renderLive();lmsg(`Started over with $10,000 at the ${lday(DATA.days.length-1).label} close.`)}));
+async function syncLive(){try{const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;const id=await user.id();if(!id)return;
+  liveDb=db.doc("data/users/"+id+"/paperlive");const s=await liveDb.get();
+  if(s.exists){const d=s.data();if(lvalid(d)&&((d.ts||0)>(L.ts||0)||((d.ts||0)===(L.ts||0)&&d.eq.length>=L.eq.length))){L=JSON.parse(JSON.stringify(d));if(lcatch()){}try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){}renderLive()}}
+  lsave();
+}catch(e){}}
+
+/* ---------- load data.json, then render everything that depends on it ---------- */
+function renderAll(){
+  build();
+    renderRecap();renderChart();renderFavs();renderSim();renderTimeline();renderSpot();renderLive();syncLive();
+}
+async function loadData(){
+  try{
+    const r=await fetch("data.json",{cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    DATA=await r.json();
+    renderAll();
+  }catch(e){
+    document.getElementById("asof").textContent="Latest data unavailable";
+    document.getElementById("tiles").innerHTML='<p class="sub">The latest market data could not be loaded. Reload the page to try again.</p>';
+  }
+}
+loadData();
+
+/* ---------- pages (tabs) ---------- */
+const VIEWS=["today","watchlist","classroom","spotlight","practice","glossary"];
+function route(){let v=(location.hash||"").slice(1);if(!VIEWS.includes(v))v="today";
+  document.querySelectorAll("section[data-view]").forEach(s=>{s.hidden=s.dataset.view!==v});
+  document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
+route();
+</script>
+</body></html>
