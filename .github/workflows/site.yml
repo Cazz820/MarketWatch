@@ -1,0 +1,66 @@
+name: Update and publish MarketWatch
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 22 * * 1-5"      # 22:30 UTC every weekday = 5:30 PM EST / 6:30 PM EDT, after the market closes
+  workflow_dispatch:              # lets you press "Run workflow" by hand
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      failed: ${{ steps.record.outputs.failed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch the latest closes, headlines and Spotlight
+        id: update
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: node scripts/update.mjs
+      - name: Save new data to the repository
+        run: |
+          if [ -n "$(git status --porcelain site/data.json)" ]; then
+            git config user.name "marketwatch-bot"
+            git config user.email "marketwatch-bot@users.noreply.github.com"
+            git add site/data.json
+            git commit -m "Daily update $(date -u +%F)"
+            git push
+          fi
+      - name: Record result
+        id: record
+        run: echo "failed=${{ steps.update.outcome == 'failure' }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Flag a problem with today's data
+        if: needs.build.outputs.failed == 'true'
+        run: |
+          echo "::error::The site was published, but part of today's data update failed. Open the 'Fetch the latest closes' step in the build job to see which part."
+          exit 1
